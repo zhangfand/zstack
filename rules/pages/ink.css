@@ -1,0 +1,162 @@
+/* Ink: the stylesheet of a page made for the person. Rules for its use: ../pages.md.
+   Paste this file unchanged into the page's <style>. The faces load from these two tags,
+   which go above the <style>:
+
+   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400..700;1,400..700&family=Noto+Sans+TC:wght@400;600&family=Noto+Serif+TC:wght@500;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&display=swap">
+
+   Page skeleton: <main> holds one <header> (h1, p.lead, optional p.note) and then <section>s.
+   A direct child of a section is as wide as the reading column. Add class="wide" to a figure,
+   a table wrapper or div.ask to give it the wider column. */
+
+/* Colors: cool paper, blue-black ink, indigo accent, cinnabar for the one marked line. */
+:root { --bg: #f6f5f0; --fg: #1d2129; --fg-2: #494f5c; --line: #dedcd3; --line-2: #b9b7ad; --surface: #ecebe3; --accent: #2f4d7e; --accent-soft: #dce3ee; --warn: #b0402c; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #16181d; --fg: #e7e5dd; --fg-2: #a8adb7; --line: #2b2f38; --line-2: #454a56; --surface: #20232b; --accent: #a3bde8; --accent-soft: #25324a; --warn: #ec8a73; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #16181d; --fg: #e7e5dd; --fg-2: #a8adb7; --line: #2b2f38; --line-2: #454a56; --surface: #20232b; --accent: #a3bde8; --accent-soft: #25324a; --warn: #ec8a73; color-scheme: dark; }
+
+/* Serif for reading. Sans for diagrams, tables, captions and labels. Each stack ends in the
+   Traditional Chinese face of the same design, so glosses and Chinese paragraphs match. */
+:root {
+  --serif: "Source Serif 4", "Noto Serif TC", "Songti TC", Georgia, serif;
+  --sans: "IBM Plex Sans", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+  --measure: 36rem;
+  --wide: 45rem;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+h1, h2, h3, p, ol, ul, dl, dd, figure { margin: 0; }
+html { background: var(--bg); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font: 400 1.1875rem/1.7 var(--serif);
+  font-optical-sizing: auto;
+  font-kerning: normal;
+  text-rendering: optimizeLegibility;
+  text-autospace: normal;
+  padding-block: 4.5rem 6rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+::selection { background: var(--accent-soft); }
+
+main { display: flex; flex-direction: column; gap: 4.75rem; }
+header, section { display: flex; flex-direction: column; gap: 1.25rem; }
+header > *, section > * { width: 100%; max-width: var(--measure); margin-inline: auto; }
+section > .wide { max-width: var(--wide); }
+
+h1 {
+  font: 400 clamp(2.125rem, 1.5rem + 2.6vw, 2.875rem)/1.12 var(--serif);
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+.lead { font-size: 1.375rem; line-height: 1.5; text-wrap: pretty; }
+.note { font: 400 0.9375rem/1.5 var(--sans); color: var(--fg-2); }
+h2 {
+  font: 600 1.625rem/1.25 var(--serif);
+  letter-spacing: -0.006em;
+  text-wrap: balance;
+}
+section > h2 { margin-bottom: -0.375rem; }
+h3 { font: 600 1.0625rem/1.4 var(--sans); }
+section > h3 { margin-top: 0.75rem; margin-bottom: -0.5rem; }
+p { text-wrap: pretty; }
+strong { font-weight: 600; }
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* A literal name (a repo, a file, a command) is set in the sans face. The page has no mono type. */
+code { font: 500 0.9em var(--sans); white-space: nowrap; }
+/* A Chinese gloss after a hard English word: <span class="gloss" lang="zh-Hant">(主機金鑰)</span>. */
+.gloss { color: var(--fg-2); }
+/* A section written in Chinese carries lang="zh-Hant". Chinese text needs more leading than Latin text. */
+section:lang(zh-Hant) p { line-height: 1.9; letter-spacing: 0.02em; }
+section:lang(zh-Hant) h2 { letter-spacing: 0.04em; }
+
+ol, ul { padding-left: 1.6em; display: flex; flex-direction: column; gap: 0.55rem; }
+li { padding-left: 0.2em; }
+ol > li::marker { color: var(--accent); font: 600 0.9em var(--sans); font-variant-numeric: tabular-nums; }
+ul > li::marker { color: var(--fg-2); }
+
+/* A figure is <figure class="wide"><div class="scroll"><svg>…</svg></div><figcaption>…</figcaption></figure>.
+   The drawing has no frame. The caption sits in the reading column and starts with <b>Figure N.</b> */
+figure { display: flex; flex-direction: column; gap: 1.1rem; }
+section > figure { margin-block: 0.75rem; }
+.scroll { overflow-x: auto; }
+figure svg { display: block; width: 100%; min-width: 35rem; height: auto; }
+figcaption {
+  width: 100%; max-width: var(--measure); margin-inline: auto;
+  font: 400 0.9375rem/1.55 var(--sans); color: var(--fg-2);
+}
+figcaption b { font-weight: 600; color: var(--fg); }
+
+/* Drawing classes. Draw in a viewBox 720 units wide: the wide column is 720px, so one unit is
+   one pixel there and the text sizes below are real sizes.
+   rect.node      a thing (rx="6"); rect.node-key the thing the text is about
+   rect.group     a container around things (rx="10"), with a .t-row label above it
+   .edge          a connection, with marker-end to a <marker> whose path has class tip
+   .edge-warn     with .tip-warn and .t-warn: the one line the text is about
+   .t-name .t-note   the two text lines in a thing; .t-key colors the name in a node-key
+   .t-edge        the label of a connection; .t-row a row or column title; .t-head a quiet axis label */
+svg text { font-family: var(--sans); }
+.node { fill: var(--surface); }
+.node-key { fill: var(--accent-soft); }
+.group { fill: none; stroke: var(--line-2); stroke-width: 1; }
+.edge { fill: none; stroke: var(--fg-2); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.edge-warn { stroke: var(--warn); stroke-width: 1.75; }
+.tip { fill: var(--fg-2); }
+.tip-warn { fill: var(--warn); }
+.t-name { font-size: 17px; font-weight: 600; fill: var(--fg); }
+.t-note { font-size: 15px; fill: var(--fg-2); }
+.t-edge { font-size: 14.5px; font-weight: 500; fill: var(--fg-2); }
+.t-head { font-size: 15px; font-weight: 600; fill: var(--fg-2); }
+.t-row { font-size: 16px; font-weight: 600; fill: var(--fg); }
+.t-warn { font-size: 15px; font-weight: 600; fill: var(--warn); }
+.t-key { fill: var(--accent); }
+
+/* A table sits in <div class="scroll wide">. Lines run only between rows. A row title is <th scope="row">. */
+table { border-collapse: collapse; width: 100%; min-width: 34rem; font: 400 1rem/1.45 var(--sans); font-variant-numeric: tabular-nums; }
+th, td { text-align: left; vertical-align: top; padding: 0.7rem 1.5rem 0.7rem 0; }
+th:last-child, td:last-child { padding-right: 0; }
+thead th { font-size: 0.875em; font-weight: 600; color: var(--fg-2); padding-bottom: 0.5rem; border-bottom: 1px solid var(--line-2); }
+tbody th, tbody td { border-bottom: 1px solid var(--line); }
+tbody tr:last-child > * { border-bottom: 0; }
+tbody th { font-weight: 600; width: 31%; }
+/* Text for screen readers only, such as the title of an empty header cell. */
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* A question for the reader: <div class="ask wide"> holds p.ask-label, an h2 with the question,
+   and a <dl> with one dt/dd pair each for the background, every answer and the recommendation
+   (dt.pick). It is the only tinted band on a page, so it marks what waits for the reader. */
+.ask {
+  display: flex; flex-direction: column; gap: 1rem;
+  background: var(--surface);
+  border-radius: 6px;
+  padding-block: 2.25rem 2.5rem;
+  padding-inline: max(1.5rem, calc((min(100%, var(--wide)) - var(--measure)) / 2));
+}
+.ask-label { font: 600 0.9375rem/1.4 var(--sans); color: var(--accent); }
+.ask dl {
+  display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 0.8rem 1rem; align-items: baseline;
+  margin-top: 0.5rem; font-size: 1.0625rem; line-height: 1.55;
+}
+.ask dt { font: 600 0.9375rem/1.75 var(--sans); color: var(--fg-2); }
+.ask .pick { color: var(--accent); }
+
+@media (max-width: 40rem) {
+  body { font-size: 1.125rem; padding-block: 2.75rem 4rem; }
+  main { gap: 3.75rem; }
+  .lead { font-size: 1.25rem; }
+  h2 { font-size: 1.5rem; }
+  /* The band runs to both screen edges, so its text stays on the page's left edge. */
+  .ask {
+    width: auto; max-width: none; border-radius: 0;
+    margin-left: calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
+    margin-right: calc(-1 * max(16px, env(safe-area-inset-right, 0px)));
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  .ask dl { grid-template-columns: minmax(0, 1fr); gap: 0.1rem; }
+  .ask dd { margin-bottom: 0.8rem; }
+}
