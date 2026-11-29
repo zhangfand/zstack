@@ -1,55 +1,55 @@
 ---
 name: pursue-goal
-description: Use when the user gives a goal that does not translate into a specific task, where what counts as reached is a judgment to agree on with them. Agrees on pass or fail rules with the user, then builds and evaluates until every rule passes, with a record of each evaluation. Long-running. It runs builders as subagents and writes to the user's tracker.
+description: Use when the user gives a goal that does not translate into a specific task, where what counts as reached is a judgment to agree on with them. Agrees on pass or fail acceptance checks with the user, then builds and evaluates until every acceptance check passes, with a record of each evaluation. Long-running. It runs builders as subagents and writes to the user's tracker.
 ---
 
-# Pursue a goal until its rules pass
+# Pursue a goal until its acceptance checks pass
 
-Goal end-state: every rule in the rule set the person approved passes on a committed version of the product, and the trajectory shows each evaluation that led there.
+Goal end-state: every acceptance check in the check list the person approved passes on a committed version of the product, and the trajectory shows each evaluation that led there.
 
 - The **product** is what the goal asks for.
-- The **verifier** is a program that scores the product pass or fail on every rule a program can decide.
+- The **verifier** is a program that scores the product pass or fail on every acceptance check a program can decide.
 - The **environment** is everything the product and the verifier need to run without the person.
 - A **builder** is a subagent that builds one of those three.
 - The **design** is what the person decided about how the product is built, such as which part owns what.
 - The **trajectory** is the record of how the results change, one entry per iteration of the loop.
 - The **planner** is the agent that runs this skill.
 
-The planner owns the rules, the plan, and the trajectory, and directs the builders. The planner builds none of the three itself.
+The planner owns the acceptance checks, the plan, and the trajectory, and directs the builders. The planner builds none of the three itself.
 
-The person agrees to the rules before the phases, and to the phases before any builder starts.
+The person agrees to the acceptance checks before the phases, and to the phases before any builder starts.
 
-**Bring the person the rules, the phases and the lines of the design, and nothing else.** Everything else the planner finds or plans goes in its notes. The one exception is the ask for what only the person can supply.
+**Bring the person the acceptance checks, the phases and the lines of the design, and nothing else.** Everything else the planner finds or plans goes in its notes. The one exception is the ask for what only the person can supply.
 
-## Rules
+## Acceptance checks
 
-**Each rule is pass or fail and names its check.** Where judgment would decide the result, the rule carries a number, such as "reports 8 of 10 seeded issues within 24 hours".
+**Each acceptance check is pass or fail and says how it is tested.** Where judgment would decide the result, the acceptance check carries a number, such as "reports 8 of 10 seeded issues within 24 hours".
 
-**Each rule names who scores it: the verifier, an agent, or the person.** Prefer the verifier over an agent, and an agent over the person.
+**Each acceptance check names who scores it: the verifier, an agent, or the person.** Prefer the verifier over an agent, and an agent over the person.
 
-**A check finishes in minutes.** When a rule names a span of time, such as a timeout, a retry window, or an hour offline, the check advances a clock the product lets it set, per [testing.md](../../rules/testing.md), instead of waiting the span out. A part that only real time can prove becomes a scheduled check, and the rule names that part.
+**A test finishes in minutes.** When an acceptance check names a span of time, such as a timeout, a retry window, or an hour offline, the test advances a clock the product lets it set, per [testing.md](../../rules/testing.md), instead of waiting the span out. A part that only real time can prove becomes a scheduled test, and the acceptance check names that part.
 
-> Prefer: "Messages sent while the service is down for an hour are each answered once after restart. Check: stop it for a minute and advance the queue's clock by an hour. Scheduled check: once a day, a real one-hour stop."
-> Over: the same rule checked by a real one-hour stop on every run.
+> Prefer: "Messages sent while the service is down for an hour are each answered once after restart. Test: stop it for a minute and advance the queue's clock by an hour. Scheduled test: once a day, a real one-hour stop."
+> Over: the same acceptance check tested by a real one-hour stop on every run.
 
-**The rule set follows [rulebooks.md](../../rules/rulebooks.md).** Group the rules by the outcomes the goal names, and aim for about ten.
+**The check list follows [rulebooks.md](../../rules/rulebooks.md).** Group the acceptance checks by the outcomes the goal names, and aim for about ten.
 
-**Read what exists before writing a rule.** Note which rules cannot pass today and what is missing.
+**Read what exists before writing an acceptance check.** Note which acceptance checks cannot pass today and what is missing.
 
-**Write a decision that belongs to the person into the rule or the phase it changes, as the recommended choice.**
+**Write a decision that belongs to the person into the acceptance check or the phase it changes, as the recommended choice.**
 
-**A rule changes only by the person's decision, and each change makes a new version of the rule set.**
+**An acceptance check changes only by the person's decision, and each change makes a new version of the check list.**
 
 ## Phases
 
-If the scope is too large to meet every rule in one pass, split the work into phases.
+If the scope is too large to meet every acceptance check in one pass, split the work into phases.
 
 **A phase is named by the capability the person has once it is done.** One phase enables one capability, and the person can use that capability without the later phases.
 
 > Prefer: "Phase 2: it answers from everything said in the chat."
 > Over: "Phase 2: store every message."
 
-**Each phase lists the rules it meets, and every rule belongs to one phase.**
+**Each phase lists the acceptance checks it meets, and every acceptance check belongs to one phase.**
 
 ## Design
 
@@ -79,7 +79,7 @@ If the scope is too large to meet every rule in one pass, split the work into ph
 
 **Name each difference between the environment and production.**
 
-**Name each rule the environment cannot check, and say how it is checked instead.**
+**Name each acceptance check the environment cannot test, and say how it is tested instead.**
 
 ## Builders
 
@@ -91,7 +91,7 @@ If the scope is too large to meet every rule in one pass, split the work into ph
 
 **The verifier proves itself against a stand-in product.** It does not wait for the product or the environment.
 
-**A brief is one file a builder can act on with nothing else open but the design's issue.** It holds the goal, the owned folder, what the builder must not touch, and each rule it serves with the exact pass bar and check as plain text.
+**A brief is one file a builder can act on with nothing else open but the design's issue.** It holds the goal, the owned folder, what the builder must not touch, and each acceptance check it serves with the exact pass bar and test as plain text.
 
 **A builder takes the design only from the issue.** The brief links the issue and does not retell the design.
 
@@ -105,33 +105,33 @@ If the person has not said which model the builders run on, ask.
 
 Keep the plan, the phases, the decisions made, the planner's notes, and what waits on the person outside the conversation, in the tracker the person uses or in files.
 
-**The rule set has one home, and it stays the only source of the rules.** When the person's instructions say where they keep their goals and in what form, the rule set is written there in that form. Otherwise it is a file.
+**The check list has one home, and it stays the only source of the acceptance checks.** When the person's instructions say where they keep their goals and in what form, the check list is written there in that form. Otherwise it is a file.
 
-**A result goes in the trajectory, never into the rule set.**
+**A result goes in the trajectory, never into the check list.**
 
 ## Loop
 
 1. A builder commits a version.
-2. The verifier scores it in the environment, and an agent scores each rule that names one.
-3. The planner adds the entry to the trajectory and tags each failure with where the fault lies: the product, the verifier, the environment, or the rule.
-4. The planner sends each fix to the builder that owns the fault. A fault in a rule goes to the person.
+2. The verifier scores it in the environment, and an agent scores each acceptance check that names one.
+3. The planner adds the entry to the trajectory and tags each failure with where the fault lies: the product, the verifier, the environment, or the acceptance check.
+4. The planner sends each fix to the builder that owns the fault. A fault in an acceptance check goes to the person.
 
-**A scheduled check runs on its own timer, never in the loop.** It scores the newest committed version, and the trajectory carries its latest result and the commit it ran on.
+**A scheduled test runs on its own timer, never in the loop.** It scores the newest committed version, and the trajectory carries its latest result and the commit it ran on.
 
-**When every rule that the verifier or an agent scores has passed, the planner tells the person once what is left for them to score.**
+**When every acceptance check that the verifier or an agent scores has passed, the planner tells the person once what is left for them to score.**
 
-A phase is done when all of its rules pass, and each of its scheduled checks has passed on that commit or a later one. Every later run still checks the rules of the finished phases.
+A phase is done when all of its acceptance checks pass, and each of its scheduled tests has passed on that commit or a later one. Every later run still scores the acceptance checks of the finished phases.
 
 ## Trajectory
 
-**The trajectory opens with a table, one row per iteration, newest first.** A row gives the product's commit, the rule set version, the rules passed per phase, the rules that failed, and what changed since the previous iteration.
+**The trajectory opens with a table, one row per iteration, newest first.** A row gives the product's commit, the check list version, the acceptance checks passed per phase, the acceptance checks that failed, and what changed since the previous iteration.
 
 **Each iteration has an entry that lets a reader repeat the run.** The entry gives:
 
 - the commits of the product, the verifier, and the environment
 - the model the run used
-- the rule set version
-- the result for each rule: pass, fail, or not checked with the reason
+- the check list version
+- the result for each acceptance check: pass, fail, or not tested with the reason
 - the fault tag for each failure
 - the feedback from the person and the builders
 - what changes next
