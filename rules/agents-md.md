@@ -6,10 +6,10 @@ The miss this family guards against is bloat. An entry that restates a source of
 
 ## Format
 
-**The file is named `AGENTS.md`, never `CLAUDE.md`.** Claude Code skips `AGENTS.md` files when a `CLAUDE.md` or `CLAUDE.local.md` takes their place: one at the repo root hides every nested `AGENTS.md` too. Codex reads only `AGENTS.md`. The one `CLAUDE.md` is the user-level `~/.claude/CLAUDE.md`, which has no `AGENTS.md` alternative, with its copy in a dotfiles repo. The zstack hooks block writing any other, and `sh hooks/agents-md.sh check` lists them in a repo.
+**The file is named `AGENTS.md`, never `CLAUDE.md`.** Claude Code skips `AGENTS.md` files when a `CLAUDE.md` or `CLAUDE.local.md` takes their place: one at the repo root hides every nested `AGENTS.md` too. Claude Code reads an `AGENTS.md` without help, so it needs no `CLAUDE.md` beside it, not even a symlink. Codex reads only `AGENTS.md`. The one `CLAUDE.md` is the user-level `~/.claude/CLAUDE.md`, which has no `AGENTS.md` alternative, with its copy in a dotfiles repo. The zstack hooks block writing any other, and `sh hooks/agents-md.sh check` lists them in a repo.
 
 > Prefer: `packages/web/AGENTS.md`, and a personal note in agent memory.
-> Over: `packages/web/CLAUDE.md`, an `AGENTS.md` symlink to a `CLAUDE.md`, or a `CLAUDE.local.md`.
+> Over: `packages/web/CLAUDE.md`, a `CLAUDE.md` symlink to an `AGENTS.md` or the other way round, or a `CLAUDE.local.md`.
 
 **An AGENTS.md is titled by what it governs.** It sits at the repo root, or at the root of a directory whose contents share the same guidance. It opens with an H1 naming what it governs: the repo, the package, or the directory path. A topic title fails.
 
