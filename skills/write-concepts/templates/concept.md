@@ -4,14 +4,14 @@
 
 <One sentence: the need of a user that this concept serves.>
 
-## What it remembers
+## State
 
 - <One fact it keeps, in a full sentence.>
 
-## What can be done
+## Actions
 
 - **<Action, as a short plain sentence.>** <When it may be done, and what is true afterwards. At most two sentences.>
 
-## A story
+## Story
 
 <Two or three sentences with named people. The actions above, done in order, serve the purpose.>
