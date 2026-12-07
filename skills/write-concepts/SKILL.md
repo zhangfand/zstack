@@ -27,10 +27,10 @@ The docs go in `docs/product/` unless the repo already has a place for product d
 
 ## A concept doc
 
-**It names no other concept.** Where it acts on something from outside, it uses a neutral word such as "an item" or "a person".
+**It names no other concept, except in one line under the title.** Where it acts on something from outside, it uses a neutral word such as "an item". The line under the title says what that word stands for in this product.
 
-> Prefer: Like: "A person likes an item."
-> Over: Like: "A person likes a post or a comment, unless the author blocked them."
+> Prefer: Group: "In this product, an item is a gap." Then: "A group holds the items put into it."
+> Over: "item" with no line that says what it is, or "A group holds gaps, and closes when every gap in it is closed."
 
 **A rule that needs only this concept is written at the action it limits.**
 

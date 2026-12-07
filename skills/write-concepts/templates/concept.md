@@ -1,5 +1,7 @@
 # <Concept name>
 
+<Only when the concept acts on something from outside: "In this product, an item is a <thing>.">
+
 ## Purpose
 
 <One sentence: the need of a user that this concept serves.>
