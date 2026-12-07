@@ -73,7 +73,7 @@ The docs go in `docs/product/` unless the repo already has a place for product d
 
 **Today's code is evidence, not the target**, per [engineering.md](../../rules/engineering.md).
 
-**A doc written with no person to ask opens with one line that says it is a draft nobody agreed to.**
+**The front matter of each doc carries `status`.** It is `draft` until the person agreed to every line in the doc, and `agreed` after that.
 
 ## Keep the docs true
 

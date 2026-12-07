@@ -1,3 +1,7 @@
+---
+status: draft
+---
+
 # Between concepts
 
 What the product must do when two or more concepts meet. Each requirement is one of three kinds:
