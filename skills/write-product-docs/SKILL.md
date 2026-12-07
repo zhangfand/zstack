@@ -71,6 +71,23 @@ The docs go in `docs/product/` unless the repo already has a place for product d
 > Prefer: "Undecided: what the sender sees when a message request is declined. Today the sender sees nothing."
 > Over: a line the agent chose because the doc looked incomplete.
 
+**Ask one question per message, with a blank line between its parts.** The parts are, in order: the question in bold, a short background paragraph, each answer as its own paragraph led by a bold letter, the recommendation in bold with its reason, and how to answer.
+
+> Prefer:
+> **Which concepts are core?**
+>
+> A product is not this product without its core concepts. I found eight: rule, check, gap, group, fix, PR, spot check, comment.
+>
+> **A.** Core is rule, check and gap.
+>
+> **B.** Core is rule, check, gap and spot check.
+>
+> **I recommend A.** Without spot checks the product still finds and fixes gaps.
+>
+> Please answer A or B.
+>
+> Over: the question, background and answers in one block with no blank lines.
+
 **Today's code is evidence, not the target**, per [engineering.md](../../rules/engineering.md).
 
 **The front matter of each doc carries `status`.** It is `draft` until the person agreed to every line in the doc, and `agreed` after that.
