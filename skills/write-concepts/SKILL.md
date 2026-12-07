@@ -62,8 +62,6 @@ The docs go in `docs/product/` unless the repo already has a place for product d
 
 **When two requirements disagree, the doc says which one wins.** The person decides it.
 
-**The section "What each action must respect" is derived.** Write it again from the requirements whenever they change, and never edit it alone.
-
 ## Agree
 
 **Propose a few lines at a time, and let the person decide each one.** Writing the docs exposes cases nobody decided. Each one is a question for the person, and until it is answered it stays under "Undecided".
@@ -77,7 +75,7 @@ The docs go in `docs/product/` unless the repo already has a place for product d
 
 **A change to product behavior changes these docs in the same pull request.**
 
-**Before adding an action, read every requirement in `between-concepts.md` and decide which ones cover it.** Then write the derived section for that action.
+**Before adding an action, read every requirement in `between-concepts.md` and decide which ones cover it.**
 
 **When the code and a doc disagree, the doc is right.** Fix the code, or ask the person to change the doc.
 

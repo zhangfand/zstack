@@ -19,14 +19,3 @@ A numbered requirement says why the lines under it exist. The lines under it say
 ## Undecided
 
 - <A case the person has not decided, and what the product does until then.>
-
----
-
-# What each action must respect
-
-Derived from the requirements above. It holds nothing new.
-
-**<Action>**
-
-- May be done only when: <condition> (requirement <n>).
-- After it is done: <what must follow> (requirement <n>).
