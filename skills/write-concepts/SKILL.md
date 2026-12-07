@@ -1,0 +1,88 @@
+---
+name: write-concepts
+description: Describe what a product does as independent concepts plus the requirements between them, so that a person or an agent who never saw the chat history can continue the work. Use when the user wants the product's behavior written down, wants a project to move to another agent without losing context, or asks which concepts a product has. Also use when a change adds or changes product behavior in a repo that already has these docs. Describes behavior only, and writes no line the person has not agreed to.
+---
+
+# Write a product as concepts
+
+Goal end-state: the repo holds one doc per concept and one doc named `between-concepts.md`. Together they say what the product does, in words the person agreed to. Every sentence about product behavior has exactly one place.
+
+The docs go in `docs/product/` unless the repo already has a place for product docs. Start each file from [templates/concept.md](templates/concept.md) or [templates/between-concepts.md](templates/between-concepts.md).
+
+## Find the concepts
+
+**First ask the person what the product is for, in one sentence.**
+
+**A concept serves one need of a user, remembers something, and has actions.** A thing that fails one of the three is not a concept.
+
+> Prefer: Follow is a concept. It lets a person keep seeing another person's content, it remembers who follows whom, and a person can follow and unfollow.
+> Over: Home feed as a concept. It remembers nothing, and only shows what two concepts hold.
+
+**A switch on one concept stays inside that concept.**
+
+> Prefer: "Require approval" as an action of Follow.
+> Over: Private account as a concept of its own.
+
+**A user would know the concept by its story.** Two things with one name and different stories are two concepts.
+
+## A concept doc
+
+**It names no other concept.** Where it acts on something from outside, it uses a neutral word such as "an item" or "a person".
+
+> Prefer: Like: "A person likes an item."
+> Over: Like: "A person likes a post or a comment, unless the author blocked them."
+
+**A rule that needs only this concept is written at the action it limits.**
+
+> Prefer: under "Follow a person": "When the person already follows them, nothing changes."
+
+**An action is written as a user would say it.** No parameters, no variables, no return values.
+
+**The story uses the actions in order and ends with the purpose served.**
+
+## Between concepts
+
+**A sentence that needs two or more concepts goes here and in no concept doc.**
+
+**Write what must hold, not how the product makes it hold.** One requirement replaces every per-action check that enforces it.
+
+> Prefer: "Never: a blocked person sees or reaches anything of the person who blocked them."
+> Over: one line each for view, search, like, comment and message, each with "unless blocked".
+
+**Test a requirement with an action the product does not have yet.** If the new action would have to follow the requirement without anyone writing a new line, the requirement is worded at the right level.
+
+**Each requirement is Always, Never, or Whenever.** A sentence that fits none of the three describes a mechanism or belongs in a concept doc.
+
+**A numbered requirement gives the reason for the lines under it.** A line with no requirement above it is a question for the person: what is it for?
+
+**Use named people in a scene, not roles and variables.**
+
+> Prefer: "Ming blocked Hong. Never: Hong learns that she is blocked."
+> Over: "For users A and B where blocked(A, B), the system shall not disclose the block."
+
+**When two requirements disagree, the doc says which one wins.** The person decides it.
+
+**The section "What each action must respect" is derived.** Write it again from the requirements whenever they change, and never edit it alone.
+
+## Agree
+
+**Propose a few lines at a time, and let the person decide each one.** Writing the docs exposes cases nobody decided. Each one is a question for the person, and until it is answered it stays under "Undecided".
+
+> Prefer: "Undecided: what the sender sees when a message request is declined. Today the sender sees nothing."
+> Over: a line the agent chose because the doc looked incomplete.
+
+**Today's code is evidence, not the target**, per [engineering.md](../../rules/engineering.md).
+
+## Keep the docs true
+
+**A change to product behavior changes these docs in the same pull request.**
+
+**Before adding an action, read every requirement in `between-concepts.md` and decide which ones cover it.** Then write the derived section for that action.
+
+**When the code and a doc disagree, the doc is right.** Fix the code, or ask the person to change the doc.
+
+**When a change needs behavior that no doc states, stop and ask the person.**
+
+## What stays out
+
+How the product is built, how it is run, the state of the work, and how the screens look.
