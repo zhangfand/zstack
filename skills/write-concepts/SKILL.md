@@ -62,6 +62,8 @@ The docs go in `docs/product/` unless the repo already has a place for product d
 
 **When two requirements disagree, the doc says which one wins.** The person decides it.
 
+**Who may do an action is a requirement here, written once.** A concept doc names no role.
+
 ## Agree
 
 **Propose a few lines at a time, and let the person decide each one.** Writing the docs exposes cases nobody decided. Each one is a question for the person, and until it is answered it stays under "Undecided".
@@ -70,6 +72,8 @@ The docs go in `docs/product/` unless the repo already has a place for product d
 > Over: a line the agent chose because the doc looked incomplete.
 
 **Today's code is evidence, not the target**, per [engineering.md](../../rules/engineering.md).
+
+**A doc written with no person to ask opens with one line that says it is a draft nobody agreed to.**
 
 ## Keep the docs true
 
@@ -83,4 +87,4 @@ The docs go in `docs/product/` unless the repo already has a place for product d
 
 ## What stays out
 
-How the product is built, how it is run, the state of the work, and how the screens look.
+How the product is built, how it is run, the state of the work, and how the screens look. What a screen lets a user do or undo is behavior, and it stays in.
