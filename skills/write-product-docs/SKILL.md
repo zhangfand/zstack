@@ -1,9 +1,9 @@
 ---
-name: write-concepts
+name: write-product-docs
 description: Describe what a product does as independent concepts plus the requirements between them, so that a person or an agent who never saw the chat history can continue the work. Use when the user wants the product's behavior written down, wants a project to move to another agent without losing context, or asks which concepts a product has. Also use when a change adds or changes product behavior in a repo that already has these docs. Describes behavior only, and writes no line the person has not agreed to.
 ---
 
-# Write a product as concepts
+# Write the product docs
 
 Goal end-state: the repo holds a `README.md` that says what the product is for, one doc per concept, and one doc named `between-concepts.md`. Together they say what the product does, in words the person agreed to. Every sentence about product behavior has exactly one place.
 
