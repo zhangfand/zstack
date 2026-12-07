@@ -5,9 +5,9 @@ description: Describe what a product does as independent concepts plus the requi
 
 # Write a product as concepts
 
-Goal end-state: the repo holds one doc per concept and one doc named `between-concepts.md`. Together they say what the product does, in words the person agreed to. Every sentence about product behavior has exactly one place.
+Goal end-state: the repo holds a `README.md` that says what the product is for, one doc per concept, and one doc named `between-concepts.md`. Together they say what the product does, in words the person agreed to. Every sentence about product behavior has exactly one place.
 
-The docs go in `docs/product/` unless the repo already has a place for product docs. Start each file from [templates/concept.md](templates/concept.md) or [templates/between-concepts.md](templates/between-concepts.md).
+The docs go in `docs/product/` unless the repo already has a place for product docs. Start each file from [templates/README.md](templates/README.md), [templates/concept.md](templates/concept.md) or [templates/between-concepts.md](templates/between-concepts.md).
 
 ## Find the concepts
 
@@ -84,6 +84,21 @@ The docs go in `docs/product/` unless the repo already has a place for product d
 **When the code and a doc disagree, the doc is right.** Fix the code, or ask the person to change the doc.
 
 **When a change needs behavior that no doc states, stop and ask the person.**
+
+## The README
+
+**It is the first doc a newcomer reads, and it says where the weight of the product is.**
+
+**The purpose sentence, the core concepts, and the requirements the product cannot lose come from the person.** The docs alone do not show them, so ask.
+
+**A concept is core when the product is not this product without it.**
+
+> Prefer: Gap as core and Comment as support, in a product that tracks gaps.
+> Over: every concept in one flat list.
+
+## Format
+
+**A heading names a section. Bold marks only the lead of a list item. Parallel items are a list.**
 
 ## What stays out
 
