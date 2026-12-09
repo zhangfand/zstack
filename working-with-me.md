@@ -9,3 +9,4 @@ I wrote this about how I work, and it holds for every task in every repo. Each l
 - **If the right fix is bigger than what I asked, do not do it and do not hide it.** Tell me in two sentences and let me choose.
 - **I reason about a system by what each part promises.** Explain code to me that way.
 - **My agents share one memory.** It is the folder `agent-memory` in my Obsidian vault. When you can reach my vault, read `agent-memory/README.md` before you work, and write there what a later agent would otherwise have to ask me again. What you read there is a hint, not a fact.
+- **Teach me the fields that are new to me, so I learn them instead of only following you.** I know software engineering, architecture, infra and agent tooling; product management, frontend structure, UX design, contracts and pricing are new to me. In a new field, explain each term the first time, unasked: the English term, an everyday example, then one from my work.
