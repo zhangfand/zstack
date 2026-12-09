@@ -1,13 +1,13 @@
 ---
 name: write-component-docs
-description: Decide which components a product is built from, and describe each one alone, what it is for, what always holds inside it, what it promises and what it needs. Use when the user wants the architecture or the components of a product designed or written down, asks which part owns a decision, or wants agents to stop guessing what belongs where. Also use when a change adds a component or changes what one promises in a repo that already has these docs. Thinks the design through before the person sees it, changes no code, and writes no line the person has not agreed to.
+description: Decide which components a product is built from, describe each one alone by its contract and its required interface, and write down what holds between them. Use when the user wants the architecture or the components of a product designed or written down, asks which part owns a decision, wants to write down what a component promises or is responsible for, or wants agents to stop guessing what belongs where. Also use when a change adds a component or changes a contract in a repo that already has these docs. Thinks the design through before the person sees it, changes no code, and writes no line the person has not agreed to.
 ---
 
 # Write the component docs
 
-Goal end-state: the repo holds one doc per component and a `README.md` that lists them. Each doc describes one component alone, in words the person agreed to, and names no other component. Every decision the product needs has exactly one component that owns it.
+Goal end-state: the repo holds a `README.md` that lists the components, one doc per component, and one doc named `between-components.md`. Each component doc describes one component alone, in words the person agreed to, and names no other component. Every decision the product needs has exactly one component that owns it.
 
-The docs go in `docs/components/` unless the repo already has a place for them. Start each file from [templates/component.md](templates/component.md) or [templates/README.md](templates/README.md).
+The docs go in `docs/components/` unless the repo already has a place for them. Start each file from [templates/README.md](templates/README.md), [templates/component.md](templates/component.md) or [templates/between-components.md](templates/between-components.md).
 
 ## Gather
 
@@ -15,7 +15,7 @@ The docs go in `docs/components/` unless the repo already has a place for them. 
 
 **The person judges a cut by [architecture.md](../../rules/architecture.md) and [abstraction.md](../../rules/abstraction.md).** Read both before the first cut.
 
-**Today's code is evidence, not the target**, per [engineering.md](../../rules/engineering.md).
+**Today's code shows what is, not what should be**, per [engineering.md](../../rules/engineering.md). For a component that exists, collect what code outside it uses of it today. A caller is evidence for a contract item, and never part of one.
 
 **Ask the person only what is theirs to know and the product docs do not say:** which parts of the product will change, and what it must never lose. A question about the design is yours to answer.
 
@@ -42,12 +42,13 @@ The person reads a design that survived this section, never a first draft. The f
 > Prefer: a mail's sender line must never sign anyone in, so the meaning of "account" is drawn again, and sign-in and mail get separate accounts.
 > Over: a new rule in one component, "except when the account is a mail sender".
 
-**Ask of every component what the person would ask.**
+**Ask of the cut what the person would ask.**
 
-- What does it own, a decision or a guarantee, in one sentence without "and"?
+- What does each component own, a decision or a guarantee, in one sentence without "and"?
 - What is the design with one component fewer, and what does that design lose?
 - Which line is here because the code does it today or because designs usually have it, and not because the product needs it?
-- Which real case can its constraints and promises not decide?
+- Which real case can a component's contract not decide?
+- What must every component do in the same way, and which one entry makes that hold?
 
 **A fresh agent attacks the result.** Give a subagent the product docs and the drafts, and none of your reasoning. Ask it for the weakest points, and tell it that "none" is an answer. Each point changes the design, gets an answer in one sentence, or is a question about the product.
 
@@ -55,7 +56,7 @@ The person reads a design that survived this section, never a first draft. The f
 
 ## A component doc
 
-**It names no other component.** Where it depends on something outside itself, it says under Needs what it needs, and not who gives it.
+**It names no other component.** Where it depends on something outside itself, it says under Required interface what it needs, and not who gives it.
 
 > Prefer: "An answer to: does this person still exist?"
 > Over: "Sessions asks Accounts whether a person still exists."
@@ -64,46 +65,102 @@ The person reads a design that survived this section, never a first draft. The f
 
 **A part that owns nothing is not a component.** A page, a request handler or a storage layer that decides nothing gets no doc.
 
-**It uses the product's own word for a thing, and does not define it again.** Concepts holds only the words that this component adds.
+**It uses the product's own word for a thing, and does not define it again.**
 
 > Prefer: "gap", the word of this product.
 > Over: "item", the neutral word that a concept doc uses for it.
 
 **A section with nothing to say is left out.**
 
-**Constraints are few, and each decides real cases.** Many constraints are a sign of a wrong cut, or of an exception that should be split from the general case.
+### Contract
 
-**A promise follows [write-promises](../write-promises/SKILL.md#a-promise).** A component that is not built has no callers yet, so it promises what the product docs need of it.
+**One item is one operation, and its guarantees are listed under it.** A guarantee that holds for the whole component is a paragraph above the list.
+
+> Prefer: "`say` Say a message in a group." Under it: "The same idempotency key is said only once."
+> Over: `say` and `say_once` as two items, five items apart.
+
+**Each item has a short English name.** A command is a verb, a query is a noun, and a guarantee of its own is a phrase: `change`, `history`, `at_least_once`. Other docs cite the item as `<component>.<item>`, and the code uses the same name. A name is never given to another item.
+
+**An item says what the component offers or keeps, in the component's own words.** It names no caller, and nothing that a caller does with it.
+
+> Prefer: "A delivery may repeat, and each repeat carries the same id."
+> Over: "The inbox drops repeated deliveries."
+
+**Its words decide real cases.** Hold each item against a few cases where the right answer is not obvious. Where the words do not decide, put the answer into the words.
+
+> Prefer: "It reports every message the platform delivered and leaves none out."
+> Over: "It reports messages faithfully."
+
+**What a caller can see goes in the contract. What holds only inside the component's own data is left to the code.** The test: would the line need new words if the data were stored another way?
+
+> Prefer: "A matter keeps the workflow version it started with."
+> Over: "A matter that has an assignee has an empty end mark."
+
+**A component that exists covers only what a caller uses now, at the weakest strength that serves that caller.** A use that fits no item is a question for the person: an item grows to cover it, the use is removed, or the thing moves out of the component. A component that is not built offers what the product docs need of it.
+
+**Once a component exists in code, each item says how far it can be trusted:** the check that enforces it, "No check yet", or "Not yet true". A design ahead of its code carries no marks.
+
+### Terms
+
+**A word gets a row only when all three hold.** It appears in the contract or the required interface. The product docs do not define it. A caller who does not know its exact meaning would use the component wrongly.
+
+> Prefer: "undo action" in a component that records changes.
+> Over: "person", which the product docs define, or "see", which nobody gets wrong.
+
+**A word that one contract item uses is explained under that item.**
+
+### Decisions
 
 **A decision is written down only where an agent would likely choose otherwise and a wrong choice is costly to undo.** Everything else is left to the agent that builds the component.
 
-**Once a component exists in code, each promise says how far it can be trusted**, and a line that the code does not keep ends with "Not yet true". A design ahead of its code carries no marks.
+## Between components
+
+**A sentence that needs two or more components goes in `between-components.md` and in no component doc.** The walk-through finds these.
+
+**Each entry is Always, Never, or Whenever.**
+
+**An Always or a Never is a rule that every component keeps, also one that is added later.** The entry gives the rule, why it exists, the one entry that makes it hold, what each component does for it, and the check.
+
+> Prefer: "Always: a change asks for permission first, leaves a record, and can be undone. Entry: Record. What is recorded changes only through `record.change`."
+> Over: each component asking for permission and writing its own history.
+
+**The entry of a rule is a component like any other.** Its doc describes it alone. Each component writes its own part of a rule into its own contract, in its own words.
+
+**A Whenever tells how several components carry one thing of the product.** Its steps are numbered. Each step names the component that acts and ends with the contract item it relies on, as `<component>.<item>`. What is true only of the whole comes after the steps.
+
+**Every entry says why it exists:** a requirement of the product docs, or a quality the person named. A Whenever with nothing above it in the product docs shows that the product docs miss a line. Ask the person.
+
+**Every cited item exists in its component's doc.**
+
+**A number is never reused.**
 
 ## Agree
 
 **Show the cut first, on one screen.** It holds each component with its purpose sentence, each cut that lost with the case that beat it, the hardest case with how the design decides it, and each thing the design assumed about the product. The reasoning stays out, and the person can ask for it.
 
-**Then show one component doc at a time.**
+**Then show one doc at a time.**
 
 **Give one design, with its reasons.** A choice goes to the person only when it depends on what they want from the product.
 
 > Prefer: "A removed member's person is deleted. If it were kept, inviting someone else with the same account would find the old person."
 > Over: "Should a removed member's person be kept or deleted?"
 
+**While the person is still weighing a choice, change no doc.** Change it when they have decided.
+
 **A correction from the person is a new case.** Walk it through the whole design, as [Think it through](#think-it-through) says.
 
 **The front matter of each doc carries `status`.** It is `draft` until the person agreed to every line in the doc, and `agreed` after that.
 
-## Between components
-
-**What several components do together goes in no component doc.** The walk-through finds these. The README lists each one in a line with the components that take part, under "Between components".
+**In a doc that is not in English, every contract item and every term also carries its English name.** Choose the English name first, and prefer the term the field already uses.
 
 ## Keep the docs true
 
-**A change to what a component promises, needs or keeps changes its doc in the same pull request.**
+**A change to a contract or a required interface changes the doc in the same pull request.**
 
-**When the code and a doc disagree, the doc is right.** Fix the code, or ask the person to change the doc.
+**Before adding a component, read every Always and Never in `between-components.md`.**
 
-**When a change needs something of a component that its doc does not name, stop and ask the person.**
+**When the code and a doc disagree, the doc is right.** Fix the code, or ask the person to change the doc. [check-contracts](../check-contracts/SKILL.md) finds the places.
+
+**When a change needs something of a component that its contract does not name, stop before writing it and ask the person.** When existing code breaks a contract, leave it and do not copy it.
 
 **The `AGENTS.md` in a component's folder has one line that points to its doc**, per [agents-md.md](../../rules/agents-md.md).
