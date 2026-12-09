@@ -29,6 +29,7 @@ zstack has three layers. The router dispatches, skills document workflows, and r
   - `pursue-goal`: turn an ambiguous goal into acceptance checks agreed with the person, then build and evaluate until every acceptance check passes.
   - `write-promises`: agree with the person on what one component promises, and write the list into the component's `AGENTS.md`.
   - `write-product-docs`: describe what a product does as independent concepts plus the requirements between them.
+  - `write-component-docs`: decide which components a product is built from, and describe each one alone.
   - `check-promises`: find where code breaks what a component promises in its `AGENTS.md`, mark each place, and get the person's verdict on each.
   - `setup`: install or repair zstack for Claude Code and Codex on this machine.
 - [`rules/`](rules/README.md): rulebooks, one per kind of content.
