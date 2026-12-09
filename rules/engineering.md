@@ -19,4 +19,4 @@ Rules for changing code that hold in any repo. Each one guards against a change 
 
 **A comment, doc, or rule that a change falsifies leaves in that change.** A follow-up never comes. See [comments.md](comments.md#when-to-cut).
 
-**Existing code shows what is, not what should be.** Before a change decides what a part is responsible for, look for the written promise or rule that covers the decision, and reason from the goal where none does.
+**Existing code shows what is, not what should be.** Before a change decides what a part is responsible for, look for the written contract or rule that covers the decision, and reason from the goal where none does.

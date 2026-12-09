@@ -8,10 +8,6 @@ status: draft
 
 ## Components
 
+In each component doc, the contract says what the component guarantees to the outside, and the required interface says what it needs from outside, not who gives it. [between-components.md](between-components.md) holds what several components do together.
+
 - [<Component>](<component>.md): <its purpose sentence.> Carries <the product concepts whose state it keeps>.
-
-## Between components
-
-What several components do together. Each line names one thing from the product docs.
-
-- <An action or a requirement of the product that needs more than one component>: <the components that take part>.
