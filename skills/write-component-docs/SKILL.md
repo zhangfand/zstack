@@ -74,12 +74,21 @@ The person reads a design that survived this section, never a first draft. The f
 
 ### Contract
 
-**One item is one operation, and its guarantees are listed under it.** A guarantee that holds for the whole component is a paragraph above the list.
+**One item is one command, one query or one event, and its guarantees are listed under it.** A command is asked of the component, a query is answered by it, and an event is something it announces. A guarantee that holds for the whole component is a paragraph above the list.
 
 > Prefer: "`say` Say a message in a group." Under it: "The same idempotency key is said only once."
 > Over: `say` and `say_once` as two items, five items apart.
 
-**Each item has a short English name.** A command is a verb, a query is a noun, and a guarantee of its own is a phrase: `change`, `history`, `at_least_once`. Other docs cite the item as `<component>.<item>`, and the code uses the same name. A name is never given to another item.
+**An event says how it is delivered.** Its guarantees say whether every one arrives, in what order, and whether one may repeat.
+
+**What the component does when it is told something is a contract item that opens with that event.** No caller asks for it, so it is not written as a command.
+
+> Prefer: "On each `message`: when it is a new matter, raise it in the speaker's name."
+> Over: "`recognize` Read a message of a group."
+
+**What a caller must do goes under the item as a line that starts "Requires:".** It binds the caller of that one item, and nothing behind the component.
+
+**Each item has a short English name.** A command is a verb, a query or an event is a noun, and a guarantee of its own is a phrase: `change`, `history`, `message`, `at_least_once`. Other docs cite the item as `<component>.<item>`, and the code uses the same name. A name is never given to another item.
 
 **An item says what the component offers or keeps, in the component's own words.** It names no caller, and nothing that a caller does with it.
 
@@ -99,6 +108,18 @@ The person reads a design that survived this section, never a first draft. The f
 **A component that exists covers only what a caller uses now, at the weakest strength that serves that caller.** A use that fits no item is a question for the person: an item grows to cover it, the use is removed, or the thing moves out of the component. A component that is not built offers what the product docs need of it.
 
 **Once a component exists in code, each item says how far it can be trusted:** the check that enforces it, "No check yet", or "Not yet true". A design ahead of its code carries no marks.
+
+### Required interface
+
+**It holds what the component relies on, in the same three kinds.** A command is a thing it needs done, a query is an answer it needs, and an event is something it must be told. Each item has its kind and an English name.
+
+> Prefer: "event `message` Each message of a group: its id, its words, the speaker and the group."
+> Over: a contract command `receive` that nothing in the doc says anyone must call.
+
+**Each item says what the component assumes of it.** The contract holds only while these assumptions hold, and the one who wires the components looks for a contract item of the same kind that meets them.
+
+> Prefer: "Assumes: every message arrives, in the order said within one group, and one may repeat."
+> Over: "Messages of the group."
 
 ### Terms
 

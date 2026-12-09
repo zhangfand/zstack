@@ -18,12 +18,13 @@ status: draft
 
 <Only when one guarantee holds for the whole component: that guarantee, in one or two sentences.>
 
-1. `<name>` **<One operation: what the component does or answers.>** <Once the component exists in code: the check, "No check yet", or "Not yet true".>
-   - <A guarantee of this operation.> Case: <a real case that this line decides.>
+1. `<name>` **<One command, query or event: what the component does, answers or announces.>** <Once the component exists in code: the check, "No check yet", or "Not yet true".>
+   - <A guarantee of this item.> Case: <a real case that this line decides.>
+   - Requires: <only when the caller must do something: what.>
 
 ## Required interface
 
-- **<What the component needs from outside itself, as a question it needs answered or a thing it needs done.>** <Why it needs it.>
+- <command, query or event> `<name>` **<What the component needs from outside itself: a thing done, an answer, or something it is told.>** Assumes: <what the component assumes of it.>
 
 ## Decisions
 
