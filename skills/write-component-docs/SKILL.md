@@ -5,9 +5,19 @@ description: Decide which components a product is built from, describe each one 
 
 # Write the component docs
 
-Goal end-state: the repo holds a `README.md` that lists the components, one doc per component, and one doc named `between-components.md`. Each component doc describes one component alone, in words the person agreed to, and names no other component. Every decision the product needs has exactly one component that owns it.
+Goal end-state: the repo holds a `README.md` that tells the product's main story across the components, one doc per component, and one doc named `between-components.md`. Each component doc describes one component alone, in words the person agreed to, and names no other component. Every decision the product needs has exactly one component that owns it.
 
-The docs go in `docs/components/` unless the repo already has a place for them. Start each file from [templates/README.md](templates/README.md), [templates/component.md](templates/component.md) or [templates/between-components.md](templates/between-components.md).
+These docs are the components layer of [project-docs.md](../../rules/project-docs.md). Read it first.
+
+The docs go in `docs/components/` unless the repo already has a place for them.
+
+## The rules live in the repo
+
+**The form of these docs is the repo's own, in `docs/components/writing-guide.md`.** Read it before writing a line. A teammate who does not have zstack follows the same rules.
+
+**A repo without a guide gets one from here, once.** Write [templates/writing-guide.md](templates/writing-guide.md) into the folder, in the language of the repo's docs, with the templates it links to placed inline. Where the repo has no `docs/README.md`, write one from [project-docs.md](../../rules/project-docs.md), without its sources. After that the repo's copy is right, and it is not copied again.
+
+**A rule the person changes for this repo changes the repo's guide.** When the rule should hold in every project, change the template here too.
 
 ## Gather
 
@@ -54,107 +64,6 @@ The person reads a design that survived this section, never a first draft. The f
 
 **After a change to the cut, a new fresh agent attacks again.** Stop when a round changes no component's purpose.
 
-## A component doc
-
-**It names no other component.** Where it depends on something outside itself, it says under Required interface what it needs, and not who gives it.
-
-> Prefer: "An answer to: does this person still exist?"
-> Over: "Sessions asks Accounts whether a person still exists."
-
-**The purpose names the one thing the component owns.** Every later line serves it. A line that does not is in the wrong doc.
-
-**A part that owns nothing is not a component.** A page, a request handler or a storage layer that decides nothing gets no doc.
-
-**It uses the product's own word for a thing, and does not define it again.**
-
-> Prefer: "gap", the word of this product.
-> Over: "item", the neutral word that a concept doc uses for it.
-
-**A section with nothing to say is left out.**
-
-### Contract
-
-**One item is one command, one query or one event, and its guarantees are listed under it.** A command is asked of the component, a query is answered by it, and an event is something it announces. A guarantee that holds for the whole component is a paragraph above the list.
-
-> Prefer: "`say` Say a message in a group." Under it: "The same idempotency key is said only once."
-> Over: `say` and `say_once` as two items, five items apart.
-
-**An event says how it is delivered.** Its guarantees say whether every one arrives, in what order, and whether one may repeat.
-
-**What the component does when it is told something is a contract item that opens with that event.** No caller asks for it, so it is not written as a command.
-
-> Prefer: "On each `message`: when it is a new matter, raise it in the speaker's name."
-> Over: "`recognize` Read a message of a group."
-
-**What a caller must do goes under the item as a line that starts "Requires:".** It binds the caller of that one item, and nothing behind the component.
-
-**Each item has a short English name.** A command is a verb, a query or an event is a noun, and a guarantee of its own is a phrase: `change`, `history`, `message`, `at_least_once`. Other docs cite the item as `<component>.<item>`, and the code uses the same name. A name is never given to another item.
-
-**An item says what the component offers or keeps, in the component's own words.** It names no caller, and nothing that a caller does with it.
-
-> Prefer: "A delivery may repeat, and each repeat carries the same id."
-> Over: "The inbox drops repeated deliveries."
-
-**Its words decide real cases.** Hold each item against a few cases where the right answer is not obvious. Where the words do not decide, put the answer into the words.
-
-> Prefer: "It reports every message the platform delivered and leaves none out."
-> Over: "It reports messages faithfully."
-
-**What a caller can see goes in the contract. What holds only inside the component's own data is left to the code.** The test: would the line need new words if the data were stored another way?
-
-> Prefer: "A matter keeps the workflow version it started with."
-> Over: "A matter that has an assignee has an empty end mark."
-
-**A component that exists covers only what a caller uses now, at the weakest strength that serves that caller.** A use that fits no item is a question for the person: an item grows to cover it, the use is removed, or the thing moves out of the component. A component that is not built offers what the product docs need of it.
-
-**Once a component exists in code, each item says how far it can be trusted:** the check that enforces it, "No check yet", or "Not yet true". A design ahead of its code carries no marks.
-
-### Required interface
-
-**It holds what the component relies on, in the same three kinds.** A command is a thing it needs done, a query is an answer it needs, and an event is something it must be told. Each item has its kind and an English name.
-
-> Prefer: "event `message` Each message of a group: its id, its words, the speaker and the group."
-> Over: a contract command `receive` that nothing in the doc says anyone must call.
-
-**Each item says what the component assumes of it.** The contract holds only while these assumptions hold, and the one who wires the components looks for a contract item of the same kind that meets them.
-
-> Prefer: "Assumes: every message arrives, in the order said within one group, and one may repeat."
-> Over: "Messages of the group."
-
-### Terms
-
-**A word gets a row only when all three hold.** It appears in the contract or the required interface. The product docs do not define it. A caller who does not know its exact meaning would use the component wrongly.
-
-> Prefer: "undo action" in a component that records changes.
-> Over: "person", which the product docs define, or "see", which nobody gets wrong.
-
-**A word that one contract item uses is explained under that item.**
-
-### Decisions
-
-**A decision is written down only where an agent would likely choose otherwise and a wrong choice is costly to undo.** Everything else is left to the agent that builds the component.
-
-## Between components
-
-**A sentence that needs two or more components goes in `between-components.md` and in no component doc.** The walk-through finds these.
-
-**Each entry is Always, Never, or Whenever.**
-
-**An Always or a Never is a rule that every component keeps, also one that is added later.** The entry gives the rule, why it exists, the one entry that makes it hold, what each component does for it, and the check.
-
-> Prefer: "Always: a change asks for permission first, leaves a record, and can be undone. Entry: Record. What is recorded changes only through `record.change`."
-> Over: each component asking for permission and writing its own history.
-
-**The entry of a rule is a component like any other.** Its doc describes it alone. Each component writes its own part of a rule into its own contract, in its own words.
-
-**A Whenever tells how several components carry one thing of the product.** Its steps are numbered. Each step names the component that acts and ends with the contract item it relies on, as `<component>.<item>`. What is true only of the whole comes after the steps.
-
-**Every entry says why it exists:** a requirement of the product docs, or a quality the person named. A Whenever with nothing above it in the product docs shows that the product docs miss a line. Ask the person.
-
-**Every cited item exists in its component's doc.**
-
-**A number is never reused.**
-
 ## Agree
 
 **Show the cut first, on one screen.** It holds each component with its purpose sentence, each cut that lost with the case that beat it, the hardest case with how the design decides it, and each thing the design assumed about the product. The reasoning stays out, and the person can ask for it.
@@ -170,18 +79,6 @@ The person reads a design that survived this section, never a first draft. The f
 
 **A correction from the person is a new case.** Walk it through the whole design, as [Think it through](#think-it-through) says.
 
-**The front matter of each doc carries `status`.** It is `draft` until the person agreed to every line in the doc, and `agreed` after that.
-
-**In a doc that is not in English, every contract item and every term also carries its English name.** Choose the English name first, and prefer the term the field already uses.
-
 ## Keep the docs true
 
-**A change to a contract or a required interface changes the doc in the same pull request.**
-
-**Before adding a component, read every Always and Never in `between-components.md`.**
-
-**When the code and a doc disagree, the doc is right.** Fix the code, or ask the person to change the doc. [check-contracts](../check-contracts/SKILL.md) finds the places.
-
-**When a change needs something of a component that its contract does not name, stop before writing it and ask the person.** When existing code breaks a contract, leave it and do not copy it.
-
-**The `AGENTS.md` in a component's folder has one line that points to its doc**, per [agents-md.md](../../rules/agents-md.md).
+**[check-contracts](../check-contracts/SKILL.md) finds where the code breaks a contract.**

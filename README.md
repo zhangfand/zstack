@@ -27,7 +27,7 @@ zstack has three layers. The router dispatches, skills document workflows, and r
   - `ddd`: build a shared domain language with a person as the domain expert.
   - `research-first`: survey and test prior art before building a new workflow, then write it as a skill.
   - `pursue-goal`: turn an ambiguous goal into acceptance checks agreed with the person, then build and evaluate until every acceptance check passes.
-  - `write-product-docs`: describe what a product does as independent concepts plus the requirements between them.
+  - `write-product-docs`: describe what a product does as independent concepts plus the requirements between them. The rules for the docs' form are written into the repo.
   - `write-component-docs`: decide which components a product is built from, describe each one alone by its contract and its required interface, and write down what holds between them.
   - `check-contracts`: find where code breaks a component's contract, mark each place, and get the person's verdict on each.
   - `setup`: install or repair zstack for Claude Code and Codex on this machine.
@@ -38,6 +38,7 @@ zstack has three layers. The router dispatches, skills document workflows, and r
   - [`engineering.md`](rules/engineering.md): traps that pass every gate.
   - [`abstraction.md`](rules/abstraction.md): designing one interface, at any scale.
   - [`architecture.md`](rules/architecture.md): how components own decisions, depend on, and talk to each other.
+  - [`project-docs.md`](rules/project-docs.md): the layers of a project's docs and what holds between them.
   - [`agents-md.md`](rules/agents-md.md): the format of `AGENTS.md` files and what to keep in them.
   - [`skills.md`](rules/skills.md): the format of skills and what to keep in them.
   - [`rulebooks.md`](rules/rulebooks.md): how to write a new rulebook.
