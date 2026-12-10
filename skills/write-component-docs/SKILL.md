@@ -5,7 +5,7 @@ description: Decide which components a product is built from, describe each one 
 
 # Write the component docs
 
-Goal end-state: the repo holds a `README.md` that lists the components, one doc per component, and one doc named `between-components.md`. Each component doc describes one component alone, in words the person agreed to, and names no other component. Every decision the product needs has exactly one component that owns it.
+Goal end-state: the repo holds a `README.md` that tells the product's main story across the components, one doc per component, and one doc named `between-components.md`. Each component doc describes one component alone, in words the person agreed to, and names no other component. Every decision the product needs has exactly one component that owns it.
 
 The docs go in `docs/components/` unless the repo already has a place for them. Start each file from [templates/README.md](templates/README.md), [templates/component.md](templates/component.md) or [templates/between-components.md](templates/between-components.md).
 
@@ -53,6 +53,15 @@ The person reads a design that survived this section, never a first draft. The f
 **A fresh agent attacks the result.** Give a subagent the product docs and the drafts, and none of your reasoning. Ask it for the weakest points, and tell it that "none" is an answer. Each point changes the design, gets an answer in one sentence, or is a question about the product.
 
 **After a change to the cut, a new fresh agent attacks again.** Stop when a round changes no component's purpose.
+
+## The README
+
+**It does not list the files of its folder.** The folder already shows them, and a list is one more thing to keep true.
+
+**It names the source of a term only when that adds something.** The line brings in a rule the docs do not state, or it says where the docs differ from the source. A line that does neither is left out.
+
+> Prefer: "Required interface: the name is from UML. Unlike UML, it is sorted by who relies on whom."
+> Over: "Decisions: from Architecture Decision Records."
 
 ## A component doc
 

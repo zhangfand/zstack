@@ -113,6 +113,10 @@ The docs go in `docs/product/` unless the repo already has a place for product d
 > Prefer: Gap as core and Comment as support, in a product that tracks gaps.
 > Over: every concept in one flat list.
 
+**It does not list the files of its folder.** The folder already shows them. It names the core concepts in a sentence, because the folder does not show which ones are core.
+
+**It names the source of a term only when that adds something.** The line brings in a rule the docs do not state, or it says where the docs differ from the source.
+
 ## Format
 
 **A heading names a section. Bold marks only the lead of a list item. Parallel items are a list.**
