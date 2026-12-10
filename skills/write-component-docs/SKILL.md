@@ -7,6 +7,8 @@ description: Decide which components a product is built from, describe each one 
 
 Goal end-state: the repo holds a `README.md` that tells the product's main story across the components, one doc per component, and one doc named `between-components.md`. Each component doc describes one component alone, in words the person agreed to, and names no other component. Every decision the product needs has exactly one component that owns it.
 
+These docs are the components layer of [project-docs.md](../../rules/project-docs.md). Read it first.
+
 The docs go in `docs/components/` unless the repo already has a place for them. Start each file from [templates/README.md](templates/README.md), [templates/component.md](templates/component.md) or [templates/between-components.md](templates/between-components.md).
 
 ## Gather

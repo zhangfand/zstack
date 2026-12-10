@@ -16,6 +16,7 @@ Three pieces route:
 | Opening or editing a PR | [prs.md](../rules/prs.md) |
 | Writing or editing a code comment | [comments.md](../rules/comments.md) |
 | Designing an interface: a function, class, module, or service API | [abstraction.md](../rules/abstraction.md) |
+| Writing or changing a doc under `docs/` that says what a project's users need, what the product is, or how it is built | [project-docs.md](../rules/project-docs.md) |
 | Drawing a component boundary, or choosing how components depend on and talk to each other | [architecture.md](../rules/architecture.md) |
 | Changing code in a way a later consumer depends on, or reading data another process wrote | [engineering.md](../rules/engineering.md) |
 | Writing or changing a test | [testing.md](../rules/testing.md) |

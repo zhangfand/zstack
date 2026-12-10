@@ -7,6 +7,8 @@ description: Describe what a product does as independent concepts plus the requi
 
 Goal end-state: the repo holds a `README.md` that says what the product is for, one doc per concept, and one doc named `between-concepts.md`. Together they say what the product does, in words the person agreed to. Every sentence about product behavior has exactly one place.
 
+These docs are the product layer of [project-docs.md](../../rules/project-docs.md). Read it first.
+
 The docs go in `docs/product/` unless the repo already has a place for product docs. Start each file from [templates/README.md](templates/README.md), [templates/concept.md](templates/concept.md) or [templates/between-concepts.md](templates/between-concepts.md).
 
 ## Find the concepts
