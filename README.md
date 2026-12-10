@@ -27,7 +27,7 @@ zstack has three layers. The router dispatches, skills document workflows, and r
   - `ddd`: build a shared domain language with a person as the domain expert.
   - `research-first`: survey and test prior art before building a new workflow, then write it as a skill.
   - `pursue-goal`: turn an ambiguous goal into acceptance checks agreed with the person, then build and evaluate until every acceptance check passes.
-  - `write-product-docs`: describe what a product does as independent concepts plus the requirements between them.
+  - `write-product-docs`: describe what a product does as independent concepts plus the requirements between them. The rules for the docs' form are written into the repo.
   - `write-component-docs`: decide which components a product is built from, describe each one alone by its contract and its required interface, and write down what holds between them.
   - `check-contracts`: find where code breaks a component's contract, mark each place, and get the person's verdict on each.
   - `setup`: install or repair zstack for Claude Code and Codex on this machine.

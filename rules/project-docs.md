@@ -64,7 +64,11 @@ The docs of a project let it move to any agent without losing context. Without a
 
 ## In each project
 
-**The root `AGENTS.md` names the layers the project has and gives the three rules on words, direction and authority.** It explains nothing else, because the reasons are here.
+**The project carries its own copy of these rules, so that a teammate without zstack can follow them.** `docs/README.md` holds the layers and the rules between them, and each layer's folder holds a `writing-guide.md` that says how one doc of that layer is written. The doc skills write these files once, and after that the project's copy is right.
+
+**The root `AGENTS.md` only points to `docs/README.md`.**
+
+**How an agent reaches the docs with the person is not copied into the project.** That is the person's way of working, and it stays in the skills.
 
 ## Where this comes from
 
