@@ -54,6 +54,26 @@ The docs of a project let it move to any agent without losing context. Without a
 > Prefer: "An answer to: who is this person?"
 > Over: "The assistant asks Identity who the person is."
 
+## Threats
+
+**A product that someone may attack has threat models in `docs/threats/`, beside user needs.** Ordinary requirements assume people who want the product to work. An attacker looks for the one case nobody wrote down, so security needs an input of its own. Like user needs, a threat model speaks of the world: who wants to harm the users, and what they can do.
+
+**There is one threat model per thing an attacker sees as one, not one per repo.**
+
+> Prefer: one threat model of signing in, kept with the product, when signing in spans the product and an identity service in another repo.
+> Over: half of the sign-in threats in each repo.
+
+**A threat model holds attackers, trust assumptions and threats, and names no mechanism.** An attacker is written by what they can do. Each threat is a short story with one response: mitigate, eliminate, transfer or accept. The defense is written in the layer its subject decides, and cites the threat as its reason.
+
+> Prefer: "T2. Someone who is not the owner becomes the admin. Mitigate." in the threat model, and "Always: only an identity marked as owner makes an account the admin. Why: threat T2." in between-components.
+> Over: the signature check described in the threat model.
+
+**An accepted threat says who decided, why, and when to look again.** Without them, a risk we chose looks the same as a risk we missed.
+
+**An assumption one system makes about another is written on both sides.** The system that keeps it states it in its contract. The system that relies on it states it under its required interface. A rule that lives only in two codebases breaks when either side changes.
+
+**A harm that nobody wants is an ordinary requirement, not a threat.** How many steps signing in takes is product. What a user sees while a service is down is product, and that the service may be down is an assumption under a component's required interface.
+
 ## What stays out
 
 **The state of the work is in the task system.** That covers plans, tasks and what a pull request did.
@@ -77,3 +97,6 @@ The docs of a project let it move to any agent without losing context. Without a
 - The world and the thing we build: Zave and Jackson, "Four Dark Corners of Requirements Engineering" (1997).
 - Authority is not writing order: the Twin Peaks model (Nuseibeh, 2001).
 - Units alone and relations apart: Daniel Jackson's concepts, used again for components.
+- What a threat model asks: Shostack's four questions and the Threat Modeling Manifesto; the four responses: the OWASP Threat Modeling Cheat Sheet.
+- Trust assumptions: Haley, Laney, Moffett and Nuseibeh, "Security Requirements Engineering: A Framework for Representation and Analysis" (2008).
+- Threats as stories of abuse: Sindre and Opdahl's misuse cases (2000).
