@@ -50,9 +50,3 @@ What counts as a concept is in the repo's guide.
 > Over: the question, background and answers in one block with no blank lines.
 
 **Today's code is evidence, not the target**, per [engineering.md](../../rules/engineering.md).
-
-## Threats
-
-**When someone may attack the product, write its threat models in `docs/threats/`, following the repo's `docs/threats/writing-guide.md`.** A repo without that guide gets [templates/threats-writing-guide.md](templates/threats-writing-guide.md) once, like the product guide. The rules are in [project-docs.md](../../rules/project-docs.md).
-
-**Find threats by asking the six questions of the guide at each place where something comes from a party the product does not trust.** Each threat found is a question for the person: which of the four responses, and for an accepted one, until when.

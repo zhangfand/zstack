@@ -1,6 +1,6 @@
 # Project docs
 
-The docs of a project let it move to any agent without losing context. Without a fixed cut, agents put a rule in the wrong layer, write it in two layers, or write down what a change did. These rules say which layers a project has and what holds between them. The skills [write-product-docs](../skills/write-product-docs/SKILL.md) and [write-component-docs](../skills/write-component-docs/SKILL.md) write the layers.
+The docs of a project let it move to any agent without losing context. Without a fixed cut, agents put a rule in the wrong layer, write it in two layers, or write down what a change did. These rules say which layers a project has and what holds between them. The skills [write-product-docs](../skills/write-product-docs/SKILL.md) and [write-component-docs](../skills/write-component-docs/SKILL.md) write the layers, and [write-threat-model](../skills/write-threat-model/SKILL.md) writes the threat models.
 
 ## What the docs hold
 
