@@ -17,6 +17,8 @@ The rules are in [project-docs.md](../../rules/project-docs.md). Read it first.
 
 ## Find the threats
 
+**Do the deep work of [deep-work.md](../../rules/deep-work.md) here.** Current practice is the known attacks and defenses for this kind of feature, from primary sources. The proof is a story for each threat.
+
 **Start from what the product does, not from a list of attacks.** Read the product docs, the component docs, or the discussion at hand.
 
 **Name the attackers before the threats.** For each party that can touch the thing, write what they can do. Then ask the person whom the product does not defend against.

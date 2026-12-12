@@ -21,6 +21,8 @@ The docs go in `docs/product/` unless the repo already has a place for product d
 
 ## Find the concepts
 
+**Do the deep work of [deep-work.md](../../rules/deep-work.md) here.** The rawest material is the person's own words and real stories of use. Current practice is how known products shape the same concept, and why. The proof is walking real stories through the docs until each step has an answer.
+
 **First ask the person what the product is for, in one sentence.**
 
 What counts as a concept is in the repo's guide.

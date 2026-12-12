@@ -8,7 +8,7 @@ description: Use when the user gives a goal that does not translate into a speci
 Goal end-state: every acceptance check in the check list the person approved passes on a committed version of the product, and the trajectory shows each evaluation that led there.
 
 - The **product** is what the goal asks for.
-- The **verifier** is a program that scores the product pass or fail on every acceptance check a program can decide.
+- The **verifier** is a program that scores the product pass or fail on every acceptance check a program can decide. It is the outside proof of [deep-work.md](../../rules/deep-work.md).
 - The **environment** is everything the product and the verifier need to run without the person.
 - A **builder** is a subagent that builds one of those three.
 - The **design** is what the person decided about how the product is built, such as which part owns what.

@@ -25,6 +25,8 @@ The docs go in `docs/components/` unless the repo already has a place for them.
 
 **The person judges a cut by [architecture.md](../../rules/architecture.md) and [abstraction.md](../../rules/abstraction.md).** Read both before the first cut.
 
+**Do the deep work of [deep-work.md](../../rules/deep-work.md) here.** The rawest material is the product docs. Current practice is how known systems cut the same problem, and why. The proof is the fresh agent's attack in [Think it through](#think-it-through).
+
 **Today's code shows what is, not what should be**, per [engineering.md](../../rules/engineering.md). For a component that exists, collect what code outside it uses of it today. A caller is evidence for a contract item, and never part of one.
 
 **Ask the person only what is theirs to know and the product docs do not say:** which parts of the product will change, and what it must never lose. A question about the design is yours to answer.
