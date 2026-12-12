@@ -6,6 +6,11 @@ These rules apply to docs, reports and replies to the user, PR and issue text, a
 
 **Lead with what the reader needs most.** The answer, the decision asked of the reader, or the main finding comes first. Detail follows in order of importance, so the reader can stop at any point.
 
+**Points that support one claim do not overlap and leave nothing out.** Each point carries one reason, and together they are the whole case for the claim (MECE in the Pyramid Principle). Two points that say the same thing become one.
+
+> Prefer: "The migration is safe: every reader accepts both formats, and no writer runs until the backfill ends."
+> Over: "The migration is safe: readers handle the new format, old and new rows both parse, and the change is backward compatible."
+
 **Write the result, not how you got there.** Leave out earlier versions, what changed since the last draft, the steps taken, and the options dropped along the way. A reader who never saw the draft finds nothing missing. History words such as *previously*, *no longer*, and *renamed from* are the usual sign.
 
 > Prefer: "**While the service is down.** A delivery made while it is stopped is held, and arrives when it starts again."
