@@ -1,9 +1,9 @@
 ---
-name: make-skill
+name: eval-driven-skill
 description: Turn a recurring task into a skill that fits the user, built on how others already solve it and proven on the user's own tools. Use when the user wants a new workflow or skill, or asks how others handle a recurring task.
 ---
 
-# Make a skill
+# Eval-driven skill
 
 Goal end-state: a skill the user agreed to, whose deciding choices were tested against the real tool, with the counts in its PR. The miss it prevents: a home-made workflow that repeats a known mistake, or skips a mechanism the tool already ships.
 
