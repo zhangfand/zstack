@@ -32,6 +32,7 @@ zstack has three layers. The router dispatches, skills document workflows, and r
   - `check-contracts`: find where code breaks a component's contract, mark each place, and get the person's verdict on each.
   - `setup`: install or repair zstack for Claude Code and Codex on this machine.
 - [`rules/`](rules/README.md): rulebooks, one per kind of content.
+  - [`deep-work.md`](rules/deep-work.md): how to do a substantial task: find the cause, learn current practice, prove the result.
   - [`writing.md`](rules/writing.md): prose rules for docs, PR text, issues, and comments.
   - [`prs.md`](rules/prs.md): PR title and a short PR body.
   - [`comments.md`](rules/comments.md): when a code comment exists and what it says.

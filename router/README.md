@@ -10,6 +10,7 @@ Three pieces route:
 
 | When | Read |
 |---|---|
+| Starting substantial work, or the user asks for deep work: an analysis, a design, a research question, a bug whose cause is unknown | [deep-work.md](../rules/deep-work.md) |
 | Writing any prose: docs, reports and replies to the user, PR text, issues | [writing.md](../rules/writing.md) |
 | Writing text a user reads in an app's UI: labels, buttons, descriptions, empty states, errors | [ui-copy.md](../rules/ui-copy.md) |
 | Making a page for the user to read: a report, an explainer, a diagram, a comparison | [pages.md](../rules/pages.md) |
