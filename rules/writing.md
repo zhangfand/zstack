@@ -4,9 +4,7 @@ These rules apply to docs, reports and replies to the user, PR and issue text, a
 
 ## What goes in
 
-**Lead with what the reader needs most.** The answer, the decision asked of the reader, or the main finding comes first. Detail follows in order of importance, so the reader can stop at any point.
-
-**Points that support one claim do not overlap and leave nothing out.** Each point carries one reason, and together they are the whole case for the claim (MECE in the Pyramid Principle). Two points that say the same thing become one.
+**Write top-down, by the Pyramid Principle.** The answer, the decision asked of the reader, or the main finding comes first. The points under it do not overlap and leave nothing out. Show only the layers the reader needs; the rest waits until they ask.
 
 > Prefer: "The migration is safe: every reader accepts both formats, and no writer runs until the backfill ends."
 > Over: "The migration is safe: readers handle the new format, old and new rows both parse, and the change is backward compatible."
