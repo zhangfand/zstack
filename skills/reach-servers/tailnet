@@ -1,0 +1,68 @@
+#!/usr/bin/env bash
+# Joins this cloud session to zhangfan's tailnet as a temporary device, so it
+# can reach his servers by Tailscale SSH. Nothing here holds a key: zhangfan
+# approves the login link on his phone, and that approval also opens the 12 h
+# window in which Tailscale SSH lets this device in.
+#   tailnet join     prints the login link to give zhangfan; run again to see
+#                    whether he approved
+#   tailnet ssh <host> [command]
+#                    ssh as root to a device of the tailnet, such as lax2
+#   tailnet leave    logs out; the device disappears from the tailnet
+# The state is in memory only (--state=mem:), so Tailscale removes the device
+# soon after this session ends, even without `leave`.
+set -euo pipefail
+version=1.106.5
+sha256=260dac5f494b7cac5f15afcf52231295e225d7d4200d3cee5af8ba53bc6ccf60
+dir=${TMPDIR:-/tmp}/zstack-tailnet
+bin=$dir/tailscale_${version}_amd64
+sock=$dir/tailscaled.sock
+ts() { "$bin/tailscale" --socket="$sock" "$@"; }
+# The cloud proxy re-signs TLS with its own CA.
+[ -f /root/.ccr/ca-bundle.crt ] && export SSL_CERT_FILE=/root/.ccr/ca-bundle.crt
+
+install() {
+  mkdir -p "$dir"
+  [ -x "$bin/tailscale" ] || {
+    curl -fsSL -o "$dir/ts.tgz" "https://pkgs.tailscale.com/stable/tailscale_${version}_amd64.tgz"
+    echo "$sha256  $dir/ts.tgz" | sha256sum -c --quiet
+    tar -xzf "$dir/ts.tgz" -C "$dir"
+  }
+  command -v ssh >/dev/null || {
+    apt-get update -qq >/dev/null && apt-get install -y -qq openssh-client >/dev/null; }
+  [ -S "$sock" ] && ts status --json >/dev/null 2>&1 || {
+    nohup "$bin/tailscaled" --tun=userspace-networking --state=mem: \
+      --statedir="$dir/state" --socket="$sock" >"$dir/tailscaled.log" 2>&1 &
+    for _ in $(seq 1 30); do [ -S "$sock" ] && break; sleep 1; done
+  }
+}
+
+case "${1:-}" in
+  join)
+    install
+    state=$(ts status --json | jq -r .BackendState)
+    if [ "$state" = Running ]; then
+      echo "joined as $(ts status --json | jq -r .Self.HostName)"; exit 0
+    fi
+    if [ "$state" != NeedsLogin ] || [ -z "$(ts status --json | jq -r '.AuthURL // empty')" ]; then
+      nohup "$bin/tailscale" --socket="$sock" up --hostname="claude-$(hostname | tail -c 7)" \
+        >"$dir/up.log" 2>&1 &
+      for _ in $(seq 1 30); do grep -q https:// "$dir/up.log" 2>/dev/null && break; sleep 1; done
+    fi
+    url=$(ts status --json | jq -r '.AuthURL // empty')
+    [ -n "$url" ] || url=$(grep -o 'https://[^ ]*' "$dir/up.log" | head -1)
+    echo "ask zhangfan to open and approve: $url"
+    ;;
+  ssh)
+    shift
+    host=${1:?usage: tailnet ssh <host> [command]}
+    shift
+    exec ssh -o StrictHostKeyChecking=accept-new -o UserKnownHostsFile="$dir/known_hosts" \
+      -o ProxyCommand="$bin/tailscale --socket=$sock nc %h %p" "root@$host" "$@"
+    ;;
+  leave)
+    ts logout
+    ;;
+  *)
+    echo "usage: tailnet join | ssh <host> [command] | leave" >&2; exit 2
+    ;;
+esac
