@@ -15,6 +15,11 @@ if [ -z "$cutting" ]; then
   echo "bootstrap.sh: rules/prs.md has no Cutting section" >&2
   exit 1
 fi
+tracking=$(awk '/^## /{on = ($0 == "## Tracking")} on && !/^## /' "$root/rules/prs.md" | sed '/./,$!d')
+if [ -z "$tracking" ]; then
+  echo "bootstrap.sh: rules/prs.md has no Tracking section" >&2
+  exit 1
+fi
 
 cat <<TEXT
 # zstack
@@ -37,6 +42,14 @@ These rules apply from the first edit.
 TEXT
 # The rules come from rules/prs.md, so this text never drifts from it.
 printf '%s\n' "$cutting"
+cat <<TEXT
+
+## Tracking work across PRs
+
+These rules also apply from the first edit. The template is in $root/rules/prs.md, under Tracking issue.
+
+TEXT
+printf '%s\n' "$tracking"
 cat <<TEXT
 
 ## Rulebooks

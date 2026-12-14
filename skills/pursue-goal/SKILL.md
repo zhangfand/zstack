@@ -95,7 +95,7 @@ If the scope is too large to meet every acceptance check in one pass, split the 
 
 **A builder takes the design only from the issue.** The brief links the issue and does not retell the design.
 
-**Each pull request names the lines it delivers.** It says "Part of #123, D1 and D2", and the last one says "Closes #123".
+**Each pull request names the design lines it delivers, as [prs.md](../../rules/prs.md#tracking) asks for work items.** It says "Part of #123, D1 and D2", and the last one says "Closes #123".
 
 **No builder merges without the person.**
 

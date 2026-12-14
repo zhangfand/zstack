@@ -10,6 +10,14 @@ The diff already carries what changed and where. A PR description carries only w
 
 **Each PR can merge by itself and leaves main working.**
 
+## Tracking
+
+**Work that takes more than one PR starts with a tracking issue that lists its work items.** Each item names the doc line it moves the code toward, such as "W2: one session per user (sessions.md, S3)".
+
+**Each PR names the work items it delivers.** It says "Part of #123, W1 and W2", and the last one says "Closes #123".
+
+**A change of plan goes into the issue before it goes into the code.** A reviewer flags any change in the diff that no named work item covers.
+
 ## Title
 
 **The title is a Conventional Commit.** It takes the form `<type>[(<scope>)][!]: <subject>`, with a lower-case type and scope. Allowed types: `build`, `chore`, `ci`, `docs`, `feat`, `fix`, `perf`, `refactor`, `revert`, `style`, `test`. Squash-and-merge makes the title the commit subject on the default branch.
@@ -67,3 +75,32 @@ The diff already carries what changed and where. A PR description carries only w
 **Leave out what CI checks on every PR.** List a CI job only when the PR changes what it checks.
 
 **When a user would see the change, show it.** Paste one phone screenshot (390×844) and one desktop screenshot (1280×900). Never commit them.
+
+## Tracking issue
+
+A tracking issue holds the plan for one piece of work, and closes when the work is done. The docs say what the code should be; the issue says how this work gets it there.
+
+**The Target is the bar for closing.** It lists the doc lines the work makes true, and the issue closes when each holds in the code.
+
+**Work items are a checklist in the one issue.** An item moves to its own sub-issue only when it needs a discussion of its own.
+
+**Each item carries the PR that delivers it, and is ticked when that PR merges.**
+
+**An item keeps its number, and a number is never used again.** Write it as text, such as `W3`, because a Markdown list renumbers itself.
+
+```markdown
+## Situation
+What is going on, in plain words, before any code is named.
+
+## Target
+The doc lines this work makes true, each linked:
+- sessions.md S3: a user has one session at a time.
+
+## Work items
+- [ ] W1: key sessions by user, not by device (S3) — #PR
+- [ ] W2: merge existing sessions per user (S3) — #PR
+- [ ] W3: delete the per-device session path (S3) — #PR
+
+## Not in this change
+- Session expiry stays as it is; tracked in #456.
+```
