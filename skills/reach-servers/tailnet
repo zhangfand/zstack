@@ -1,19 +1,24 @@
 #!/usr/bin/env bash
 # Joins this cloud session to zhangfan's tailnet as a temporary device, so it
-# can reach his servers by Tailscale SSH. Nothing here holds a key: zhangfan
-# approves the login link on his phone, and that approval also opens the 12 h
-# window in which Tailscale SSH lets this device in.
-#   tailnet join     prints the login link to give zhangfan; run again to see
-#                    whether he approved
+# can reach his servers by Tailscale SSH. Nothing here holds a key: the
+# request goes to the approval server (approve.ouou.studio, repo
+# zhangfand/approval-mcp), which pushes it to zhangfan's phone. Once he
+# approves with his passkey, the server hands this session, and only this
+# session (it holds the claim code), a one-time key tagged tag:agent. The
+# server removes the device 12 hours after it joined.
+#   tailnet join "<reason>"
+#                    sends the request; the reason says which thread wants
+#                    which server for what, since zhangfan approves on it alone
 #   tailnet wait [seconds]
-#                    returns once he approved (exit 0), or after the time,
-#                    900 s by default (exit 1)
+#                    joins once he approved (exit 0); exits 1 if he denied,
+#                    the request expired, or after the time, 900 s by default
 #   tailnet ssh <host> [command]
 #                    ssh as root to a device of the tailnet, such as lax2
 #   tailnet leave    logs out; the device disappears from the tailnet
 # The state is in memory only (--state=mem:), so Tailscale removes the device
 # soon after this session ends, even without `leave`.
 set -euo pipefail
+approver=https://approve.ouou.studio
 version=1.106.5
 sha256=260dac5f494b7cac5f15afcf52231295e225d7d4200d3cee5af8ba53bc6ccf60
 dir=${TMPDIR:-/tmp}/zstack-tailnet
@@ -42,28 +47,36 @@ install() {
 case "${1:-}" in
   join)
     install
-    state=$(ts status --json | jq -r .BackendState)
-    if [ "$state" = Running ]; then
+    if [ "$(ts status --json | jq -r .BackendState)" = Running ]; then
       echo "joined as $(ts status --json | jq -r .Self.HostName)"; exit 0
     fi
-    if [ "$state" != NeedsLogin ] || [ -z "$(ts status --json | jq -r '.AuthURL // empty')" ]; then
-      nohup "$bin/tailscale" --socket="$sock" up --hostname="claude-$(hostname | tail -c 7)" \
-        >"$dir/up.log" 2>&1 &
-      for _ in $(seq 1 30); do grep -q https:// "$dir/up.log" 2>/dev/null && break; sleep 1; done
-    fi
-    url=$(ts status --json | jq -r '.AuthURL // empty')
-    [ -n "$url" ] || url=$(grep -o 'https://[^ ]*' "$dir/up.log" | head -1)
-    echo "ask zhangfan to open and approve: $url"
+    reason=${2:?usage: tailnet join "<which thread wants which server for what>"}
+    # The claim code stays here; the server keeps only its hash.
+    (umask 077; head -c 32 /dev/urandom | od -An -tx1 | tr -d ' \n' >"$dir/claim")
+    hash=$(tr -d '\n' <"$dir/claim" | sha256sum | cut -d' ' -f1)
+    curl -fsS -X POST "$approver/login/requests" -H 'content-type: application/json' \
+      -d "$(jq -n --arg r "$reason" --arg h "$hash" '{reason: $r, claim_hash: $h}')" | jq -r .id >"$dir/request"
+    echo "request $(cat "$dir/request") sent; zhangfan gets a push on his phone. Run: tailnet wait"
     ;;
   wait)
     limit=${2:-900}
+    [ -s "$dir/request" ] || { echo "no request; run tailnet join first" >&2; exit 2; }
     for _ in $(seq 1 "$((limit / 5))"); do
-      if [ "$(ts status --json 2>/dev/null | jq -r .BackendState)" = Running ]; then
-        echo "joined as $(ts status --json | jq -r .Self.HostName)"; exit 0
-      fi
+      answer=$(curl -fsS -H "x-claim: $(cat "$dir/claim")" "$approver/login/requests/$(cat "$dir/request")") || answer='{}'
+      case "$(jq -r '.state // empty' <<<"$answer")" in
+        approved)
+          # The key goes to tailscale through a file, never through argv.
+          (umask 077; jq -r .key <<<"$answer" >"$dir/key")
+          ts up --auth-key="file:$dir/key" --hostname="agent-$(hostname | tail -c 7)" >/dev/null
+          rm -f "$dir/key" "$dir/claim" "$dir/request"
+          echo "joined as $(ts status --json | jq -r .Self.HostName)"; exit 0 ;;
+        denied) echo "zhangfan denied the request" >&2; exit 1 ;;
+        expired) echo "the request expired unanswered; send a new one" >&2; exit 1 ;;
+        claimed) echo "the key was already taken; send a new request" >&2; exit 1 ;;
+      esac
       sleep 5
     done
-    echo "not approved after ${limit} s" >&2; exit 1
+    echo "no answer after ${limit} s" >&2; exit 1
     ;;
   ssh)
     shift
@@ -76,6 +89,6 @@ case "${1:-}" in
     ts logout
     ;;
   *)
-    echo "usage: tailnet join | wait [seconds] | ssh <host> [command] | leave" >&2; exit 2
+    echo "usage: tailnet join \"<reason>\" | wait [seconds] | ssh <host> [command] | leave" >&2; exit 2
     ;;
 esac
