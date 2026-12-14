@@ -5,6 +5,9 @@
 # window in which Tailscale SSH lets this device in.
 #   tailnet join     prints the login link to give zhangfan; run again to see
 #                    whether he approved
+#   tailnet wait [seconds]
+#                    returns once he approved (exit 0), or after the time,
+#                    900 s by default (exit 1)
 #   tailnet ssh <host> [command]
 #                    ssh as root to a device of the tailnet, such as lax2
 #   tailnet leave    logs out; the device disappears from the tailnet
@@ -52,6 +55,16 @@ case "${1:-}" in
     [ -n "$url" ] || url=$(grep -o 'https://[^ ]*' "$dir/up.log" | head -1)
     echo "ask zhangfan to open and approve: $url"
     ;;
+  wait)
+    limit=${2:-900}
+    for _ in $(seq 1 "$((limit / 5))"); do
+      if [ "$(ts status --json 2>/dev/null | jq -r .BackendState)" = Running ]; then
+        echo "joined as $(ts status --json | jq -r .Self.HostName)"; exit 0
+      fi
+      sleep 5
+    done
+    echo "not approved after ${limit} s" >&2; exit 1
+    ;;
   ssh)
     shift
     host=${1:?usage: tailnet ssh <host> [command]}
@@ -63,6 +76,6 @@ case "${1:-}" in
     ts logout
     ;;
   *)
-    echo "usage: tailnet join | ssh <host> [command] | leave" >&2; exit 2
+    echo "usage: tailnet join | wait [seconds] | ssh <host> [command] | leave" >&2; exit 2
     ;;
 esac

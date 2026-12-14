@@ -10,7 +10,7 @@ Goal end-state: this session reaches the server over Tailscale SSH, with zhangfa
 Servers accept SSH keys only from zhangfan's MacBook. From a cloud session, the way in is Tailscale SSH in check mode: zhangfan approves this session's login link, and that approval also lets it log in for 12 hours.
 
 1. Run [`tailnet join`](tailnet). It prints a login link. Send zhangfan the link in one line: what you will do on which server, and that approving lets this session log in to his servers for 12 hours. Ask before the work stalls on it, not at the last step.
-2. Run `tailnet join` again after he answers. It prints `joined as ...` once he approved.
+2. Right after sending the link, run `tailnet wait` as a background command, so that you are woken when he approves and carry on without his telling you. It gives up after 15 minutes; then ask once more and wait again.
 3. Run `tailnet ssh <host> [command]`. A long change runs under `systemd-run`, so a dropped connection does not stop it halfway.
 4. Run `tailnet leave` when the work is done.
 
