@@ -1,0 +1,21 @@
+{
+  "zstack": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "sh ./hooks/agy-session-start.sh"
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "write_file|edit_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh ./hooks/agents-md.sh agy-pre-tool"
+          }
+        ]
+      }
+    ]
+  }
+}

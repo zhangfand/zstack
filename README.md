@@ -13,6 +13,12 @@ In Claude Code:
 
 Then run `/zstack:setup`. It turns on marketplace auto-update and the Codex side.
 
+In Antigravity, symlink a clone into `~/.gemini/config/plugins/zstack`:
+
+```sh
+ln -sfn <path to zstack clone> ~/.gemini/config/plugins/zstack
+```
+
 ## Layout
 
 zstack has three layers. The router dispatches, skills document workflows, and rules hold judgments. Beside them, [`working-with-me.md`](working-with-me.md) says how I work, and every session reads it in full.
@@ -31,18 +37,18 @@ zstack has three layers. The router dispatches, skills document workflows, and r
   - `write-component-docs`: decide which components a product is built from, describe each one alone by its contract and its required interface, and write down what holds between them.
   - `check-contracts`: find where code breaks a component's contract, mark each place, and get the person's verdict on each.
   - `setup`: install or repair zstack for Claude Code and Codex on this machine.
-- [`rules/`](rules/README.md): rulebooks, one per kind of content.
-  - [`deep-work.md`](rules/deep-work.md): how to do a substantial task: find the cause, learn current practice, prove the result.
-  - [`writing.md`](rules/writing.md): prose rules for docs, PR text, issues, and comments.
-  - [`prs.md`](rules/prs.md): PR title and a short PR body.
-  - [`comments.md`](rules/comments.md): when a code comment exists and what it says.
-  - [`engineering.md`](rules/engineering.md): traps that pass every gate.
-  - [`abstraction.md`](rules/abstraction.md): designing one interface, at any scale.
-  - [`architecture.md`](rules/architecture.md): how components own decisions, depend on, and talk to each other.
-  - [`project-docs.md`](rules/project-docs.md): the layers of a project's docs and what holds between them.
-  - [`agents-md.md`](rules/agents-md.md): the format of `AGENTS.md` files and what to keep in them.
-  - [`skills.md`](rules/skills.md): the format of skills and what to keep in them.
-  - [`rulebooks.md`](rules/rulebooks.md): how to write a new rulebook.
+- [`rulebooks/`](rulebooks/README.md): rulebooks, one per kind of content.
+  - [`deep-work.md`](rulebooks/deep-work.md): how to do a substantial task: find the cause, learn current practice, prove the result.
+  - [`writing.md`](rulebooks/writing.md): prose rules for docs, PR text, issues, and comments.
+  - [`prs.md`](rulebooks/prs.md): PR title and a short PR body.
+  - [`comments.md`](rulebooks/comments.md): when a code comment exists and what it says.
+  - [`engineering.md`](rulebooks/engineering.md): traps that pass every gate.
+  - [`abstraction.md`](rulebooks/abstraction.md): designing one interface, at any scale.
+  - [`architecture.md`](rulebooks/architecture.md): how components own decisions, depend on, and talk to each other.
+  - [`project-docs.md`](rulebooks/project-docs.md): the layers of a project's docs and what holds between them.
+  - [`agents-md.md`](rulebooks/agents-md.md): the format of `AGENTS.md` files and what to keep in them.
+  - [`skills.md`](rulebooks/skills.md): the format of skills and what to keep in them.
+  - [`rulebooks.md`](rulebooks/rulebooks.md): how to write a new rulebook.
 
 ## Using it from a repo
 

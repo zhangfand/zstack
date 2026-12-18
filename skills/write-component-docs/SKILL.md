@@ -9,9 +9,9 @@ The README tells the main story across components. Each standalone component doc
 
 ## Gather
 
-1. Read [project docs](../../rules/project-docs.md) and the local component guide. Follow [local guide rules](../../rules/project-docs.md#in-each-project) with the [component template](templates/writing-guide.md). Default to `docs/components/`.
-2. Start with [product docs](../write-product-docs/SKILL.md). Ask only for missing product constraints, expected changes and guarantees the product must keep. Gather [current callers](../../rules/engineering.md) as evidence. Keep them outside the contract.
-3. Apply [architecture](../../rules/architecture.md), [abstraction](../../rules/abstraction.md) and [deep work](../../rules/deep-work.md). Compare how established systems divide the same responsibilities and why.
+1. Read [project docs](../../rulebooks/project-docs.md) and the local component guide. Follow [local guide rules](../../rulebooks/project-docs.md#in-each-project) with the [component template](templates/writing-guide.md). Default to `docs/components/`.
+2. Start with [product docs](../write-product-docs/SKILL.md). Ask only for missing product constraints, expected changes and guarantees the product must keep. Gather [current callers](../../rulebooks/engineering.md) as evidence. Keep them outside the contract.
+3. Apply [architecture](../../rulebooks/architecture.md), [abstraction](../../rulebooks/abstraction.md) and [deep work](../../rulebooks/deep-work.md). Compare how established systems divide the same responsibilities and why.
 
 ## Think it through
 
