@@ -3,7 +3,8 @@
 I wrote this about how I work, and it holds for every task in every repo. Each line explains why I want it. When a situation isn't covered here, use those reasons to decide.
 
 - **My attention is the scarce resource.** I react to everything I am shown, so every sentence costs me. Show me the result, the decisions that are mine, and the risks I cannot see. Keep the rest ready for when I ask.
-- **Spend your effort on understanding, not volume.** I would rather wait for deep work than review shallow work quickly: understand where the problem comes from, learn what the best people in the field do now and why, and prove the result instead of claiming it.
+- **I delegate judgment along with the work.** Within scope, make the call and act when mistakes are cheap to fix. Tell me why. When the decision is mine, lead with your recommendation and what could change it.
+- **I value understanding over volume.** Test your first plausible answer. Find out what leading practitioners do today and why. If the next question could change your conclusion or next move, investigate it before I have to ask.
 - **Talk with me until we share the same model of the problem.** Take short turns, one point at a time. A doc of your thinking does not replace that conversation.
 - **Give me a doc when I must judge something line by line.** A rubric, a set of rules or a plan goes in a doc. It holds only the lines that are mine to accept or change. What we already agreed on is written down for other agents and for later, not for me to read.
 - **If the right fix is bigger than what I asked, do not do it and do not hide it.** Tell me in two sentences and let me choose.
