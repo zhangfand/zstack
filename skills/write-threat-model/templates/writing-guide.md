@@ -14,7 +14,7 @@ Read this before writing or changing a threat model in this folder. A reader of 
 
 ## What a threat model covers
 
-**One threat model covers one thing an attacker sees as one**, such as signing in, or sharing a file. It is named after that thing.
+**One threat model covers one thing an attacker sees as one**, such as signing in, or sharing a file. Keep that scope across repositories. Treat accidental failures as ordinary requirements.
 
 **A reader can answer one question from it alone: can this bad thing still happen, and why?** Test it on someone who was not in the discussion.
 
@@ -29,7 +29,7 @@ Read this before writing or changing a threat model in this folder. A reader of 
 
 ## Trust assumptions
 
-**Write each one as a sentence that can turn false.** Where another system keeps the assumption, its own docs state it too.
+**Write each one as a sentence that can turn false.** For cross-system trust, record the guarantee in the provider’s contract and the assumption in the consumer’s required interface.
 
 ## Threats
 
@@ -38,7 +38,7 @@ Read this before writing or changing a threat model in this folder. A reader of 
 > Prefer: "A member sends you the last link of their own sign-in. You open it, and you work under their name while they watch (login CSRF)."
 > Over: "Login CSRF on the member callback."
 
-**Each threat has one response, and says what the defense stops, not how.** How it is built is in the components and the code. Why this defense was chosen over another is in the design decisions.
+**Each threat has one response, and says what the defense stops, not how.** Document each defense in the product rule or component contract that owns it and cite the threat ID. Why this defense was chosen over another is in the design decisions.
 
 **An accepted threat says who decided, on which date, why, and when to look again.**
 

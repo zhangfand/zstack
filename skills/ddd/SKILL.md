@@ -3,158 +3,53 @@ name: ddd
 description: Build a shared domain language and model with the user as the domain expert, and bring the code in line with it. Use when the user wants to model a domain or settle what its terms mean.
 ---
 
-# Shared language and model, from interview to code
+# Domain-driven design
 
-## What this skill is for
+The domain expert approves one ubiquitous language. It governs the model, implementation briefs and post-merge review.
 
-A person knows what their domain is; the code only knows what it does today. This skill runs the whole Domain-Driven Design loop between them, so that the person, the AI and the code end up using one language:
+## Interview
 
-1. **Interview** the person as the domain expert until the words and their rules are settled.
-2. **Write the language** they can read and correct without knowing code.
-3. **Shape the model**: context map with direction, aggregates, and a walk of a real story through it.
-4. **Map divergence**: where today's code contradicts the model, ranked with the person.
-5. **Hand off** implementation in priority order, with the language as the brief.
-6. **Check drift** once the code has merged, and bring every gap back as a decision.
+1. Agree on the focus. Mark everything outside it as retaining current behavior and leave it there.
+2. Read the code, platform behavior, docs and earlier notes. Record today's terms, locations, conflicting names and surprising identities in `model.md`. Treat current behavior as one labeled option. Cost affects priority only.
+3. Start with the expert's own definition of a central term. Test it against a concrete counterexample. Ask a few questions per round with options and a recommendation.
+4. Use agreed domain words plus the term under discussion. Keep code details out of questions and the language document. If a question confuses the expert, show a table of real cases. Test lifecycle with a numbered story, asking what exists after each step.
+5. State your interpretation and resolve conflicting readings before proceeding. Record answers verbatim, summarize their effect in one line and flag departures from shipped behavior. On a reversal, ask which rule now applies.
 
-It is long-running. One pass can take dozens of rounds over a day or more, and the artifacts are living documents edited in place, not reports written once.
+Keep the domain artifacts together. In `model.md`, keep ground rules, current behavior, dated decisions (D1, D2, …) and a log by round. Tag facts **code** with a source, **said** or **guess**. Update every affected artifact in the same turn and name the files.
 
-## Code and model
+## Ubiquitous language
 
-The code is an authority on facts: what the system does today, how outside platforms behave, and what a change would cost. Read those yourself instead of asking, and report what the code does, not what its names imply. The code is not an authority on the model: whether a concept is right or where a boundary belongs is the person's call. ADRs and docs are the same as code here. Five rules follow from this:
+Edit `language.md` in place after each round until the expert accepts it. Keep decision history in the notes. Use this order.
 
-1. **Two records.** "Today" comes from the code and lives in the notes; the language holds what the person decides. The divergence map is where they meet.
-2. **Today is never the default.** Show today's behaviour as one labelled option among others. Recommending it needs a reason other than "it exists".
-3. **Compare against the language, not the code.** A new concept is tested against agreed words. A concept that exists only in code is a candidate to test, not a baseline.
-4. **Cost decides when, not what.** How hard a change is sets its priority in the divergence map; it never bends the model.
-5. **Strain in the code becomes a question.** Where the code's words pull apart, ask the person; don't copy the design.
+1. Introduce the document to the domain expert in one paragraph.
+2. Pair each bounded context with the question it answers. Include `map.svg` with a caption explaining dependency direction and which side conforms.
+3. Give each context a section. Give each **term** one sentence of meaning, then bullets for identity, lifecycle, domain operations and invariants. Put verbs under the term they act on. Qualify shared terms with their context everywhere.
+4. Tell a short story in the agreed vocabulary. Locate each step in the product or the external platform.
+5. Include open questions only while unresolved.
 
-## Ground rules
+When the expert considers it complete, audit every term against all five fields in `review.md`. Check dependency direction and lost decisions. Retain a term only for a distinct identity, lifecycle or invariant. Rank missing concepts ahead of missing fields by default. Check that each invariant applies only in its intended context. Resolve gaps with the expert or explicitly exclude them.
 
-**Talk to a domain expert, not a programmer.** No table names, columns, file paths or type names in questions or in the language document. If a question needs code to be understood, it is the wrong question. Short beats complete: one line per word, a short story, a few questions per round.
+## Model
 
-**Use only the language's words.** Every noun and verb you use in a question must already be in the language, or be the one you are asking about. When you catch yourself saying a word the language doesn't have ("bot", "disconnect the agent"), stop, consolidate it into a language word, and add that word to the language.
+After acceptance, publish a commentable page with the context map, aggregate diagram, five fields per concept, story walkthrough and initial divergence table. Revise it in place.
 
-**One meaning per word inside a context.** A context states the question it answers ("who said what, where, and as whom"). A word that is a term in two contexts is written with its context in front, everywhere ("People link", "Envoy link").
+- Without persistent identity, use a value object. An entity created and removed only through another belongs to that aggregate. Otherwise use an aggregate root.
+- Assign each invariant to the aggregate that enforces it. Return to the interview for any story step or screen vocabulary the model cannot express.
 
-**Stay in scope.** The person decides what the current focus is. Words and rules outside it get one line, "keeps today's behaviour, not part of <focus>", and no further questions. Don't fill gaps the person has put out of scope.
+## Divergence and handoff
 
-## The five facts every word needs
+1. In `divergence.md`, compare the agreed model with today's behavior in plain language. Give each row an ID, model, current behavior, required change, depth and current file/symbol. Only that last field may expose code to the expert.
+2. Classify depth as words, rule (no stored changes) or data (migration). Rank rows with the expert. Record deferral reasons, deliberate keeps and the agreed order with author and date.
+3. For owned code, use expand–migrate–contract and remove temporary adapters. Reserve anti-corruption layers for contexts outside the team's control.
+4. Hand off one session per priority tier or PR-sized row. Supply the language, divergence map and assigned rows. Answer model questions. If the map conflicts with the language, correct the map and notify all affected sessions. Bring unresolved choices to the expert.
 
-DDD prescribes no glossary format, but a word is only usable for design when it states:
+## Drift check
 
-- **Meaning**, in the person's words.
-- **Identity**: what makes two of them the same one.
-- **Lifecycle**: when one starts to exist and when it stops.
-- **Operations**: the verbs people use on it (not create/read/update/delete).
-- **Rules**: what must always hold.
+After merge, run one read-only audit in `drift.md`.
 
-Plus, across contexts, the **context map**: which context depends on which, and which side bends.
+1. List adopted and lingering terms by location, separating product wording, platform wording and compatibility keys.
+2. Mark each invariant implemented, partial or missing with file references.
+3. For new states, refusals, defaults or concepts, recommend a language or code change to the expert.
+4. Give a two- or three-sentence verdict.
 
-Identity and lifecycle carry the most weight; one answer about them can move an aggregate boundary. Most words come out of early rounds with meaning and rules but no identity or lifecycle. Checking every word against these five, as a table, is the review step below.
-
-A word earns its place only if it has an identity, lifecycle or rule that no other word already carries. Test existing words against this too, not just new ones: a word whose every job is done by others (who it is → account, how messages move → connection, where they live → chat) is plumbing, not domain, and leaves the language. The code may keep it as a technical word.
-
-## Stage 1: Interview
-
-### Prepare
-
-Read the code, docs and any earlier modeling notes for the area. Write the as-is model in the practitioner's notes (below): each term as the code has it, where it lives, and a short list of **strain points**, places where the words pull apart (one word naming two things, a thing with three names, an identity that surprises). The strain points seed the first questions.
-
-### Rounds
-
-Keep rounds small, and offer concrete options with a recommendation rather than open blanks.
-
-- Start with the words the person uses most, and the open "what is X, in your words?" question for anything central. Then test their answer with a concrete case that would break it ("one chat or two, if a group has two of the product's accounts in it?").
-- Ground abstract questions in real instances. When the person says "I don't understand the question", you jumped ahead: back up, show a plain table of the actual cases (every connection that exists today, whose it is, what it allows) and ask about those.
-- Settle lifecycle by **experiment**, not definition: write a numbered story ("1. you connect account A. 2. … 6. you remove it") and ask what exists at each step.
-- When an answer could be read two ways, say which reading you took. When you and the person read a step differently, name both readings and ask again; don't build on the ambiguity.
-- When the person reverses an earlier decision, accept it, update every artifact, and ask what rule the reinstated state now needs.
-- Record each answer at once, in the person's words, and say in one line what you recorded and what it changes. Flag where a decision diverges from shipped behaviour without arguing it then.
-
-### Review the language against DDD
-
-When the person thinks the language is done, check it: a table of every word against meaning / identity / lifecycle / operations / rules, the context map's direction, and rules that were agreed earlier but lost from the file. Rank the gaps. Separate a **missing column** (a word lacks its identity) from a **missing word** (the story needs a concept the language has no term for, such as "who answers in a group"); a missing word usually ranks first. Take the gaps as the next rounds. Close each gap or mark it out of scope.
-
-## Stage 2: The language document
-
-The person's document. Rewrite it whenever a round settles something; it is never "final" until the person says so. No code anywhere in it.
-
-Shape, in order:
-
-1. **One paragraph** saying what this is and that it is written for the domain expert.
-2. **Contexts.** A small table: context, the question it answers. Then the context map as a picture with a one-sentence caption of the arrows.
-3. **One section per context.** Each word in bold with one sentence of meaning, and its identity, lifecycle, operations and rules as bullets **under the word they belong to**. Never a flat "agreed so far" list; each decision is a rule under some word. Verbs (connect, link, switch) live under the word they act on.
-4. **The story.** A short scenario using only the language's words, in which every step says **where it happens** (on the platform, or in the product). It is how the person hears whether the language sounds right.
-5. **Open.** Only while something is genuinely open; remove the section when nothing is.
-
-How each decision was reached does not belong here. It goes in the notes.
-
-## Stage 3: The model
-
-Once the person accepts the language, the next DDD steps are:
-
-1. **Context map with direction**: for each dependency, which side conforms ("Chats refers to agents by name and never changes them").
-2. **Tactical model**: which words are aggregate roots, entities inside an aggregate, or values. Derive the kind from identity and lifecycle: no identity that survives change → value; created and removed only through something else → entity in that thing's aggregate; otherwise a root. Put each rule on the aggregate that enforces it.
-3. **Walk the story through the model**: every step must be expressible with the building blocks. A step that isn't sends you back to the interview.
-
-Publish this as a page the person can comment on (context map and aggregates drawn, each block with its five facts, the story walked through, a first divergence table at the bottom). Revise it in place as comments come in.
-
-Screens are outside DDD but should use only language words; a screen that needs a word the language lacks points to a gap in the model.
-
-## Stage 4: Divergence map
-
-Where today's system contradicts the model, as a table, scoped to the current focus. Columns:
-
-| # | Model | Today | What changes | Depth | Where today |
-
-- **Model** and **Today** in plain words, so the person can rank rows.
-- **Depth**: *words* (names and labels), *rule* (a check or lookup changes, stored records don't), *data* (stored records change shape and need migrating).
-- **Where today**: file and symbol pointers for engineers; the only code in any person-facing file.
-
-Prioritize with the person, and write the reason on any deferred row. End with:
-
-- **What is not a divergence**: deliberate keeps (out of scope, reused as is, a name collision the person accepted).
-- **Order**: the agreed sequence, and who set it, when.
-
-**Refactor, not a translation layer.** An anti-corruption layer is for a context you cannot change (a vendor, another team). For code the team owns, the layer would be a second vocabulary to keep in step. What DDD still gives the refactor is sequencing: add the new behaviour beside the old, switch callers, remove the old, and delete any middle-step adapter at the end.
-
-## Stage 5: Hand-off
-
-Implementation goes to other sessions or threads, one per priority tier or per row small enough for one PR. Each brief is the language document plus the divergence map plus the rows it owns, and says that the language document is the source of truth for words.
-
-Stay available for model questions while they work. When an implementer finds the language and the divergence map disagree, the language wins: fix the map, tell every session that follows either file, and if a real choice remains (a noun, a verb), put it to the person.
-
-## Stage 6: Drift check
-
-After the work merges, check the code against the language once, read-only. Report in four parts:
-
-1. **Words**: language words now in the product and code, words that should have gone and where they remain (split the product's own voice from the platform's own words and from stored keys kept for compatibility).
-2. **Rules**: each rule implemented, partly, or not, with file pointers.
-3. **New things the model does not name**: states, refusals, defaults and plural nouns the code introduced (a "retired" record, a "listening" state, an automatic default). Each one is a question for the person: add the word to the language, or change the code.
-4. **Verdict** in two or three sentences.
-
-Bring the forks to the person as decisions with a recommendation, update the language and the divergence map with the answers, and send follow-up rows to the implementation sessions.
-
-## Artifacts
-
-Keep them together in one folder for the domain. A typical set:
-
-- **language.md**: the person's document (Stage 2).
-- **map.svg**: the context map picture.
-- **model.md**: practitioner's notes. Ground rules at the top; the as-is model and strain points; numbered decisions (D1, D2, …) with the person's words and date; an interview log by round; each fact tagged **code** (read at a named place), **said** (the person said it) or **guess** (waiting for the person). The person doesn't need to read this.
-- **review.md**: the DDD gap review.
-- **The model page**: published and commentable (Stage 3).
-- **divergence.md**: Stage 4.
-- **drift.md**: Stage 6.
-
-When a decision changes, update every file that states it in the same turn, and say which.
-
-## Common mistakes
-
-- Writing the first language draft as a practitioner's document: too long, code words, decision history mixed in.
-- Citing an ADR or the code as a reason the domain should be one way, or letting the cost of a change shape the model.
-- Using your own shorthand ("owner", "slot") in a question before it is a language word.
-- A rule written too broadly ("every account has an agent") when it holds only in one context; ask which accounts, which uses.
-- Keeping a word because the code has it. Test it against the five facts.
-- Asking about out-of-scope areas after the person has set the focus.
-- Letting the divergence map and the language drift apart; the language is the source.
+Update the language and divergence map with the decisions and hand off follow-up rows.

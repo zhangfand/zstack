@@ -1,106 +1,46 @@
 # Code Comments
 
-A **code comment** is prose inside a source file. The code states what happens. A comment carries only what the code cannot state: the contract a caller relies on, the why behind a non-obvious choice, or the argument that a hard algorithm is correct. The bar this rulebook clears comes from [rulebooks.md](rulebooks.md).
-
-A comment is technical writing, so it follows [writing.md](writing.md) — the same word choice, the same verbs, the same sentence rules — with two carve-outs this file owns. The ban on semicolons and contractions covers docs and not comments. The rule on history words yields to the rules under "What to keep" below.
-
-The miss that earned this rulebook: agent-written diffs kept arriving with comments that restate the line below them or narrate the change that produced them. Review caught each one by hand because the bar lived nowhere.
+Comments often repeat code or narrate a diff. Follow [writing.md](writing.md) with two exceptions. Comments allow contractions and semicolons. History words are fine when describing current behavior.
 
 ## Format
 
-**A comment is one of three kinds, set by where it sits.** Each kind has its own content rule.
+**Use exact code identifiers throughout the module.** Keep only facts a competent reader would otherwise miss.
 
 ### Module comment
 
-**A module comment links its doc and adds only what is local.** It sits at the top of the file, detached from any declaration — a comment attached to one is a boundary or body comment. When a concept or architecture doc covers the module's behavior, the comment links to that doc and adds only what is local to the file. It never restates the doc.
-
-> Prefer: `// Stripe webhook adapter. Payment contract: docs/architecture/payments.md.`
-> Over: a file header that re-explains payment routing, which payments.md already owns.
+**Link the governing doc and add only file-local context.** Put this comment at the top, detached from declarations.
 
 ### Boundary comment
 
-**A boundary comment states what the caller may rely on.** It sits on an exported symbol or a public member of one — a function, type, action, or class field another module relies on. It states the semantics: what the caller may rely on that the signature cannot carry. Units, null and error behavior, side effects, ordering, invariants. It never describes the implementation.
+**Document every non-default caller obligation or guarantee missing from the public signature.** Cover units, nulls, errors, effects, ordering, invariants, retries, thread safety, blocking, cancellation and ownership where relevant. Omit implementation details. If names and types suffice, omit the comment.
 
-> Prefer: `/** Returns the session for the id, or null when none exists. Never creates one. */`
-> Over: `/** Looks up the id in the session map and returns the result. */`
+> Prefer: `/** The pool reuses the buffer on the next call. Copy it to retain it. */`
+> Over: `/** Returns a buffer. */`
 
-**When the name and types carry the contract, write no comment.**
+**State relationship invariants once.** Put them on the relationship type, or in the module comment for an inline field.
 
-> Prefer: `function isExpired(session: Session): boolean` with no comment.
-> Over: `/** Checks whether the session is expired. */` above it.
-
-**State every directive the signature cannot carry, and only those.** A **directive** is a condition the caller meets or accounts for to call correctly. These include preconditions and postconditions, thread safety, required call order, idempotency, blocking and cancellation, which failures are retryable, ownership and lifetime of a returned value. A directive that holds by default stays unstated.
-
-> Prefer: `/** Call after connect(). Safe to retry — a duplicate send is dropped by message id. The returned buffer belongs to the pool, so copy it to keep it past the next call. */`
-> Over: the same function with a comment stating only what it returns.
-
-**State a relation between two types once.** When a type reifies the relation, that type's boundary comment carries the relation and its invariants. When the relation is inlined as a field on one side, the module comment carries it.
-
-> Prefer: `/** Links one Account to one Workspace. An Account holds at most one Membership per Workspace. */` on the `Membership` type.
-> Over: the same invariant stated on `Account.workspaceIds` and again on `Workspace.accountIds`.
-
-**Add an example when a caller would otherwise guess a shape.** An example enters a boundary comment when a caller would otherwise guess the shape of an argument or a return value. Write it with the contract, before the implementation. No tooling runs it.
-
-> Prefer: `/** Parses a cron expression. parse("0 9 * * 1") returns the Monday 09:00 schedule. */`
-> Over: a prose paragraph describing the accepted field order and wildcard syntax.
+**Show an example only when callers would guess the input or output shape.** Write it with the contract before implementation. Treat it as illustrative.
 
 ### Body comment
 
-**A body comment is the exception, and says what the code cannot.** It sits anywhere the other two kinds do not: inside a function, or on a declaration no other module imports. Body comments are exceptions — most code carries none. A body comment states one of three things the code cannot: the why behind a non-obvious choice, the argument that a hard algorithm is correct, or a cost the surrounding lines do not show.
+**Reserve internal comments for hidden rationale, correctness or cost.** Explain enough of a difficult algorithm to verify its soundness and compare it with the code. Mention costs only when surrounding lines hide them.
 
-> Prefer: `// Baileys delivers history newest-first, so index 0 is the latest message.`
-> Over: `// iterate over the messages in reverse`.
+**Always explain concurrency guarantees the API and types leave unenforced.** State the relevant ordering, lock discipline, shared-state ownership or cancellation invariant.
 
-**Argue correctness where reading the code cannot check it.** A **correctness argument** covers code a reader cannot check by reading it — concurrency, numeric work, a hand-rolled data structure. State the algorithm in enough detail that a reader can check the algorithm is sound, then check whether the code still matches it.
-
-> Prefer: `// Head advances only after the slot write commits, so a concurrent reader sees either the old slot or the complete new one, never a torn write.`
-> Over: `// advance head after writing`.
-
-**Note a cost the surrounding lines do not show.** A **cost note** covers a performance property the surrounding lines do not show: complexity that depends on how a caller uses the function, an allocation that matters at scale, an I/O or cache effect. A cost visible in the code beside it stays unstated.
-
-> Prefer: `// The reconciler calls this once per open session, so work added here scales with the session count.`
-> Over: `// this loop is O(n)` above a visible loop over n.
-
-### Vocabulary
-
-**Use the identifier, not a synonym.** A comment names a thing by its identifier in the code. A synonym for a named type, function, or field fails, however well it reads. One term per concept across a module. Word choice follows [writing.md](writing.md).
-
-> Prefer: `// The sentinel drops the event when no ChannelAdapter claims it.`
-> Over: `// The triage layer drops the event when no connector claims it.`
+> Prefer: `// Only the session loop writes activeSessions, so this read needs no lock.`
+> Over: `// Read activeSessions.`
 
 ## What to keep
 
-**A comment enters only when the code alone would hide something that matters.** It enters when a competent reader of the code alone would miss something true and load-bearing. A comment that restates the code fails.
-
-> Prefer: `// The webhook can arrive before the DB row commits — retry, do not 404.`
-> Over: `// increment the retry counter`.
-
-**Non-trivial concurrency always gets a comment.** Concurrency is non-trivial when correctness depends on an ordering between tasks, a lock discipline, shared mutable state, or cancellation that no type or API enforces. A missing comment there is a defect. State the lock order, what a lock guards, why an unsynchronized access is safe, or the ordering two tasks depend on.
-
-> Prefer: `// Only the session loop writes activeSessions, so this read needs no lock.`
-> Over: the same unsynchronized read with nothing stating why it is safe.
-
-**Describe the code as it is, not how it changed.** A comment is for a reader who never saw a previous version. Narrating the change — what the code did before, or how this version differs — fails, whatever the wording. Present-tense prose passes even when it contains a phrase like *no longer* or *used to*.
+**Describe current behavior.** Leave provenance, tickets and PRs to Git. Cite external constraints only while they govern this code.
 
 > Prefer: `// After unref, the timer no longer keeps the process alive.`
-> Over: `// This handler no longer retries — retry moved into the queue worker.`
-
-**Git history owns provenance.** A comment never cites the change, ticket, or PR that produced the code. An external reference enters only when it is a live constraint on the code beside it.
-
-> Prefer: `// Workaround: grammy drops the reply markup on editMessageText — re-send the keyboard instead.`
-> Over: `// added in PR #1234 to fix the retry bug.`
+> Over: `// This handler no longer retries because retries moved to the worker.`
 
 ## When to cut
 
-**A comment a change falsifies leaves in that change.** Not in a follow-up.
+**Remove stale comments in the change that invalidates them.** Delete other failing comments on sight without an issue.
 
-> Prefer: the diff that makes retries configurable also deletes `// retries three times`.
-> Over: the same diff shipping with the comment still claiming three.
+**Give a rationale repeated at three sites one home.** Link the owning module or architecture doc. Use an ADR or concept entry only if it qualifies.
 
-**A comment that fails the bar leaves on sight.** Deleting one needs no issue and no discussion.
-
-## When to add a rule
-
-**A recurring review correction gets an answer.** It either becomes a rule in this file, or the maintainer rejects it in writing and states the reason. Silent recurrence means this file is dead.
-
-**A why repeated at three sites needs one home.** It stops being a comment. Give it one home the sites can point to — the module that owns the behavior, or an architecture doc. A concept entry or an ADR takes it only when it meets that doc's own bar.
+**Handle recurring review corrections under [rulebook maintenance](rulebooks.md#keeping-it-alive).**

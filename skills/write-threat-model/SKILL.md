@@ -5,30 +5,11 @@ description: Write down whom a product defends against, what each attacker could
 
 # Write a threat model
 
-Goal end-state: the repo holds a threat model in `docs/threats/` for the thing under discussion, every threat in it has a response the person chose, and every defense is written in the layer below that owns it, citing its threat.
+Each threat in `docs/threats/` has a user-approved response. Each defense cites its threat in the owning layer. Leave code unchanged.
 
-The rules are in [project-docs.md](../../rules/project-docs.md). Read it first.
-
-## The rules live in the repo
-
-**The form of a threat model is the repo's own, in `docs/threats/writing-guide.md`.** Read it before writing a line.
-
-**A repo without a guide gets one from here, once.** Write [templates/writing-guide.md](templates/writing-guide.md) into the folder, in the language of the repo's docs. After that the repo's copy is right.
-
-## Find the threats
-
-**Do the deep work of [deep-work.md](../../rules/deep-work.md) here.** Current practice is the known attacks and defenses for this kind of feature, from primary sources. The proof is a story for each threat.
-
-**Start from what the product does, not from a list of attacks.** Read the product docs, the component docs, or the discussion at hand.
-
-**Name the attackers before the threats.** For each party that can touch the thing, write what they can do. Then ask the person whom the product does not defend against.
-
-**At each place where something comes from a party the product does not trust, ask the six questions of the guide.** A question with no story behind it is dropped.
-
-**List what the product relies on and does not check.** Each one is a trust assumption. When another system keeps it, that system's docs must state it too.
-
-## Agree
-
-**Each threat is a question for the person: which response, and for an accepted one, until when.** Ask one threat per message, told as its story, with your recommendation. Threats with an obvious answer go together in one message for a yes.
-
-**Write the defense where its subject lives.** A rule a user sees is product, a rule about a component is components; each one says "Why: threat Tn". Use [write-product-docs](../write-product-docs/SKILL.md) and [write-component-docs](../write-component-docs/SKILL.md) for those lines.
+1. Read [project docs](../../rules/project-docs.md) and the repository's threat writing guide. If missing, seed `docs/threats/writing-guide.md` once from the [template](templates/writing-guide.md) in the repository's language.
+2. Start with product behavior from docs or discussion. Research known attacks and defenses in [primary sources](../../rules/deep-work.md).
+3. Identify each party's capabilities and ask whom the product excludes from its defenses. Apply the guide's six questions at every untrusted input. Keep only threats with a concrete abuse story.
+4. List unchecked trust assumptions and confirm external guarantees appear in both systems' docs.
+5. Ask for a response to one story per message with a recommendation. Batch obvious choices for confirmation. For accepted risks, agree on a review date.
+6. Write only approved decisions. Cite `Why: threat Tn` in each [product rule](../write-product-docs/SKILL.md) or [component guarantee](../write-component-docs/SKILL.md).
