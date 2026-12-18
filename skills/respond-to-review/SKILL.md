@@ -5,10 +5,13 @@ description: Settle every review comment on a PR without letting it grow past it
 
 # Respond to review feedback
 
-The goal is to get the PR merged as the change it set out to be, with every reviewer concern settled. Two things defeat that: the PR grows with each review round and drifts from its scope, or findings stay open and the next round raises them again.
+Settle every finding within the PR's original scope.
 
-- **Stay on scope.** Fix real defects this PR introduced, each proven by a test that fails without the fix ([testing.md](../../rules/testing.md)). A defect in prose, including a PR description that misstates the change, has no test: correct it directly and say so in the reply. An existing defect that makes this PR wrong or unsafe to merge — the change depends on it, or makes it reachable — gets its own PR on a branch off the base branch, and this PR's description names it in a **Blocked by** line. Open that PR from a new session when the environment allows, and take its number from that session's report; otherwise open it from this session. Everything else stays out of this PR; file a bug issue for a real defect unless one already exists.
-- **Leave nothing open.** Every finding ends fixed here, fixed in a blocking PR, filed as an issue, or declined with a reason.
-- **Close the loop in one short reply.** Say what changed, what did not, and why, so the reviewer can approve without asking again.
+- **Defect introduced by this PR.** Fix it here. Follow [testing.md](../../rules/testing.md) for code fixes. Correct inaccurate prose directly, including the PR description.
+- **Existing defect that makes this PR incorrect or unsafe.** Open a separate PR off the base branch, using a new session when available. Add a **Blocked by** line linking it in this PR's description.
+- **Other real defect.** File a bug issue unless one exists.
+- **Other feedback.** Decline it with a reason.
 
-When the issue the PR closes looks wrong, ask the user. Never edit the issue.
+In one short reply, say what changed, what did not, and why.
+
+If the issue this PR closes looks wrong, ask the user. Never edit that issue.
