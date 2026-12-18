@@ -13,7 +13,7 @@
 #                    joins once he approved (exit 0); exits 1 if he denied,
 #                    the request expired, or after the time, 900 s by default
 #   tailnet ssh <host> [command]
-#                    ssh as root to a device of the tailnet, such as lax2
+#                    ssh as zhangfan on Devbox or root on proxy hosts
 #   tailnet leave    logs out; the device disappears from the tailnet
 # The state is in memory only (--state=mem:), so Tailscale removes the device
 # soon after this session ends, even without `leave`.
@@ -82,8 +82,12 @@ case "${1:-}" in
     shift
     host=${1:?usage: tailnet ssh <host> [command]}
     shift
+    case "${host%.}" in
+      devbox|devbox.tail28287.ts.net|100.103.22.26) user=zhangfan ;;
+      *) user=root ;;
+    esac
     exec ssh -o StrictHostKeyChecking=accept-new -o UserKnownHostsFile="$dir/known_hosts" \
-      -o ProxyCommand="$bin/tailscale --socket=$sock nc %h %p" "root@$host" "$@"
+      -o ProxyCommand="$bin/tailscale --socket=$sock nc %h %p" "$user@$host" "$@"
     ;;
   leave)
     ts logout
