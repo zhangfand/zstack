@@ -5,4 +5,4 @@ description: Read the zstack rulebook for what you are about to write or design.
 
 # zstack rules
 
-Find the row for the content you are about to write in the table in [router/README.md](../../router/README.md), read that rulebook, then write. The precedence rule under the table applies.
+Apply the matching [router](../../router/README.md) rulebook and its precedence rule before writing or designing.

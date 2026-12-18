@@ -5,50 +5,17 @@ description: Describe what a product does as independent concepts plus the requi
 
 # Write the product docs
 
-Goal end-state: the repo holds a `README.md` that says what the product is for, one doc per concept, and one doc named `between-concepts.md`. Together they say what the product does, in words the person agreed to. Every sentence about product behavior has exactly one place.
+The README states the product's purpose. Each concept stands alone. `between-concepts.md` holds relationships. Give each agreed behavior one home.
 
-These docs are the product layer of [project-docs.md](../../rules/project-docs.md). Read it first.
+1. Read [project docs](../../rules/project-docs.md) and the local product guide. Follow [local guide rules](../../rules/project-docs.md#in-each-project) with the [product template](templates/writing-guide.md). Default to `docs/product/`.
+2. Ask first for the product's purpose in one sentence. Apply the guide's concept criteria and [deep work](../../rules/deep-work.md). Compare real stories and the user's words with how established products model each concept and why. Treat [current behavior](../../rules/engineering.md) as evidence.
+3. Propose a few lines at a time. Obtain agreement on each. Track unresolved cases under **Undecided** without inventing behavior.
+4. Walk real stories through the docs until every step has an answer.
 
-The docs go in `docs/product/` unless the repo already has a place for product docs.
+Ask one question per message. Separate each part with a blank line in this order.
 
-## The rules live in the repo
-
-**The form of these docs is the repo's own, in `docs/product/writing-guide.md`.** Read it before writing a line. A teammate who does not have zstack follows the same rules.
-
-**A repo without a guide gets one from here, once.** Write [templates/writing-guide.md](templates/writing-guide.md) into the folder, in the language of the repo's docs, with the templates it links to placed inline. Where the repo has no `docs/README.md`, write one from [project-docs.md](../../rules/project-docs.md), without its sources. After that the repo's copy is right, and it is not copied again.
-
-**A rule the person changes for this repo changes the repo's guide.** When the rule should hold in every project, change the template here too.
-
-## Find the concepts
-
-**Do the deep work of [deep-work.md](../../rules/deep-work.md) here.** The rawest material is the person's own words and real stories of use. Current practice is how known products shape the same concept, and why. The proof is walking real stories through the docs until each step has an answer.
-
-**First ask the person what the product is for, in one sentence.**
-
-What counts as a concept is in the repo's guide.
-
-## Agree
-
-**Propose a few lines at a time, and let the person decide each one.** Writing the docs exposes cases nobody decided. Each one is a question for the person, and until it is answered it stays under "Undecided".
-
-> Prefer: "Undecided: what the sender sees when a message request is declined. Today the sender sees nothing."
-> Over: a line the agent chose because the doc looked incomplete.
-
-**Ask one question per message, with a blank line between its parts.** The parts are, in order: the question in bold, a short background paragraph, each answer as its own paragraph led by a bold letter, the recommendation in bold with its reason, and how to answer.
-
-> Prefer:
-> **Which concepts are core?**
->
-> A product is not this product without its core concepts. I found eight: rule, check, gap, group, fix, PR, spot check, comment.
->
-> **A.** Core is rule, check and gap.
->
-> **B.** Core is rule, check, gap and spot check.
->
-> **I recommend A.** Without spot checks the product still finds and fixes gaps.
->
-> Please answer A or B.
->
-> Over: the question, background and answers in one block with no blank lines.
-
-**Today's code is evidence, not the target**, per [engineering.md](../../rules/engineering.md).
+- **Question in bold**
+- Brief context
+- One paragraph per option starting with a bold letter
+- **Recommendation in bold** with its reason
+- Reply instructions

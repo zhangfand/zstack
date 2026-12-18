@@ -1,106 +1,39 @@
 # Writing Rules
 
-These rules apply to docs, reports and replies to the user, PR and issue text, and code comments. They do not apply to strings rendered in a UI. A project's own voice guide for product copy wins wherever the two disagree.
+Excess detail hides the decision. Apply these rules to prose, replies, PRs, issues and [comments](comments.md) with their exceptions. For application text use [UI copy](ui-copy.md) and the product voice guide.
 
 ## What goes in
 
-**Write top-down, by the Pyramid Principle.** The answer, the decision asked of the reader, or the main finding comes first. The points under it do not overlap and leave nothing out. Show only the layers the reader needs; the rest waits until they ask.
+**Use the Pyramid Principle.** Lead with the answer, decision or main finding. Group supporting points without gaps or overlap. Give only what the reader needs to act.
 
-> Prefer: "The migration is safe: every reader accepts both formats, and no writer runs until the backfill ends."
-> Over: "The migration is safe: readers handle the new format, old and new rows both parse, and the change is backward compatible."
-
-**Write the result, not how you got there.** Leave out earlier versions, what changed since the last draft, the steps taken, and the options dropped along the way. A reader who never saw the draft finds nothing missing. History words such as *previously*, *no longer*, and *renamed from* are the usual sign.
-
-> Prefer: "**While the service is down.** A delivery made while it is stopped is held, and arrives when it starts again."
-> Over: "**While the service is down (reworded in v4).** We first wrote 'messages are never lost', but review pointed out that the sender keeps the message, so this now covers delivery."
-
-**Include only what the reader asked for or needs to act.** Everything else waits until they ask.
+**Describe the result in its own right.** Omit drafting history, earlier versions and discarded alternatives unless requested or required by the format.
 
 ## Terminology
 
-**Use the industry term when one exists.** A coined name for a known thing makes the reader learn a word for nothing.
+**Use established industry terms.** Distinguish a project-specific term from its nearest common equivalent in one line.
 
-> Prefer: glossary, runbook, spec, changelog.
-> Over: a coined name for the same thing.
-
-**A project term needs one line that separates it from its nearest industry term.** If the line cannot be written, the industry term wins.
-
-> Prefer: "A *skill* is a runbook loaded into agent context on demand. Unlike a runbook, an agent executes it, not a person."
-> Over: introducing "skill" with no line separating it from "runbook".
+**Give each concept one name and each name one meaning.** Use literal descriptions.
 
 ## Word choice
 
-**One name per thing.** Pick the canonical name and use it everywhere.
-
-> Prefer: "the daemon" throughout the doc.
-> Over: "the daemon" in one paragraph and "the host process" in the next, for the same thing.
-
-**One meaning per word.** A word never relies on context to tell two senses apart.
-
-> Prefer: "install" always means the daemon operation, "set up" covers the dev environment.
-> Over: "install" means the daemon operation in one section and the dev-environment steps in another.
-
-**Say what is true, not what it is like.** Where a literal phrase exists, use it instead of a picture, a metaphor, or a flourish.
-
-> Prefer: "a parameter worth varying."
-> Over: "a dial worth turning."
-
-**Use the plain word.** *start* not *begin/commence/initiate*, *use* not *utilize/leverage*, *help* not *facilitate*, *make sure* not *ensure*, *before* not *prior to*, *get* not *obtain/acquire*, *show* not *demonstrate*, *also* not *additionally/furthermore/moreover*. Add a pair whenever a fancier word gets past review.
-
-**Cut marketing adjectives.** *seamless*, *robust*, *powerful*, *cutting-edge*, *effortless*, *world-class*, *next-generation*, *revolutionary*.
+**Prefer plain words.** Use “start”, “use”, “get” and “check” where they suffice. Remove promotional adjectives.
 
 ## Verbs
 
-**Name who does what.** Use active voice and a real verb, not a nominalization.
-
-> Prefer: "the parser reads the file", "analyze the log."
-> Over: "the file is read by the parser", "perform an analysis of the log."
-
-**Say it directly.** No stacked auxiliaries, no throat-clearing, and no "-ing" main verb where a simple tense works.
-
-> Prefer: "this improves X", "the loader validates the manifest."
-> Over: "it is important to note that this may help to improve X", "the loader is validating the manifest."
+**Name the actor and use an active verb.** Remove unnecessary hedging, nominalizations and unnecessary introductions.
 
 ## Sentences
 
-**Split a descriptive sentence over 25 words.**
-
-**Write in full sentences.** No contractions, and keep the articles (*a*, *an*, *the*, *this*, *these*).
-
-> Prefer: "the daemon rejects the request."
-> Over: "daemon rejects request."
-
-**No semicolons.** Split into two sentences.
+**Write full sentences with articles.** Split descriptive sentences over 25 words. Avoid contractions and semicolons.
 
 ## Structure
 
-**One topic per paragraph, at most six sentences.**
+**Keep each paragraph to one topic and six sentences at most.** Skip preambles, closing remarks and repeated summaries.
 
-**Start with content and stop when it ends.** No preamble, no summary, no closing remarks.
+**Number procedural steps.** Give one imperative action per item, with the condition first.
 
-> Prefer: opening with the first rule.
-> Over: "This document describes the rules for…" followed by the first rule.
-
-**Write steps as a numbered list.** Imperative mood, one action per item.
-
-> Prefer: "1. Stop the daemon. 2. Delete the cache. 3. Restart the daemon."
-> Over: "Stop the daemon, then delete the cache and restart it."
-
-**Put the condition before the command.**
-
-> Prefer: "If the token is expired, refresh it."
-> Over: "Refresh the token if it is expired."
-
-**State a rule without its rationale.** Keep the reason only when the rule is not obvious without it.
-
-> Prefer: "If a concept has a canonical home, link to it instead of re-explaining it."
-> Over: adding "an inlined explanation duplicates the source of truth and rots when the canonical version changes."
+**State rules directly.** Explain a rule only when it would otherwise be unclear.
 
 ## Linking
 
-**Link a concept's home instead of re-explaining it.**
-
-> Prefer: "the request goes through the [rate limiter](docs/concepts/limits.md#rate-limiter)."
-> Over: restating what the rate limiter is, then using it.
-
-Comments follow the same word lists, with the carve-outs in [comments.md](comments.md).
+**Link the canonical source for a concept.**

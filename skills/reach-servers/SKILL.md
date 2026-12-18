@@ -5,13 +5,9 @@ description: Use when a cloud session must log in to one of zhangfan's servers o
 
 # Reach servers
 
-Goal end-state: this session reaches the server over Tailscale SSH, with zhangfan's approval from his phone, and leaves no device behind.
+The session uses phone-approved Tailscale SSH and removes its temporary `tag:agent` device afterward. Joining alone changes nothing on the servers. The approval service at approve.ouou.studio issues a one-time key after passkey approval and removes devices after 12 hours.
 
-A cloud session joins the tailnet as a temporary device with the tag `tag:agent`. The helper logs in to Devbox as `zhangfan` and to servers with `tag:server` as `root`. The approval server (approve.ouou.studio) pushes the request to zhangfan's phone, and after he approves with his passkey it hands this session a one-time key. It removes the device 12 hours after it joined.
-
-1. Run [`tailnet join "<reason>"`](tailnet). The reason is all zhangfan sees before he approves, so name the thread, the server and the work, such as `"Thread 'Fix lax2 xray': read xray logs on lax2"`. Send the request before the work stalls on it, not at the last step.
-2. Right after, run `tailnet wait` as a background command, so that you carry on as soon as he approves. It exits 1 if he denied or the request expired after 15 minutes; then tell him in the thread, and send a new request only if he asks.
-3. Run `tailnet ssh <host> [command]`. A long change runs under `systemd-run`, so a dropped connection does not stop it halfway.
-4. Run `tailnet leave` when the work is done.
-
-A lasting change to a server still goes through a PR in the server's repo. Log in to look, test or deploy what a PR already holds.
+1. Request access early with [`tailnet join "<reason>"`](tailnet). Name the thread, host and work in the reason, the only text zhangfan sees.
+2. Immediately background `tailnet wait`. On denial or 15-minute expiry (exit 1), report in the thread. Retry only on request.
+3. Use `tailnet ssh <host> [command]` for inspection, testing or deployment. The helper uses `zhangfan` on Devbox and `root` on `tag:server` hosts. Run long changes under `systemd-run`. Lasting changes require a PR in the server's repo.
+4. Run `tailnet leave` when done.
