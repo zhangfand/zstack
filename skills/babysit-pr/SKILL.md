@@ -7,7 +7,7 @@ disable-model-invocation: true
 
 # Babysit a PR
 
-Watch $ARGUMENTS or, by default, the current branch's PR. Run [respond-to-review](../respond-to-review/SKILL.md) on each new review round, fix CI failures caused by the diff, and resolve conflicts with the base branch. Leave merging to the user.
+Watch $ARGUMENTS or, by default, the current branch's PR. Run [respond-to-review](../respond-to-review/SKILL.md) on each new review round, fix CI failures caused by the diff, and resolve conflicts with the base branch.
 
 Keep the watcher active or schedule the next check before ending each turn. Stop watching in these cases.
 
