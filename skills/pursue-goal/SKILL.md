@@ -11,8 +11,8 @@ The planner owns the checks, plan and trajectory. The planner delegates all buil
 
 ## Agreement
 
-1. Inspect the baseline and record gaps. Propose about ten binary checks grouped by outcome, following [rulebooks.md](../../rules/rulebooks.md). Include recommended choices where a decision matters.
-2. Specify the test, measurable threshold and scorer for each check. Prefer an executable [independent verifier](../../rules/deep-work.md), then an agent, then the user. Keep tests under a few minutes with a [fake clock](../../rules/testing.md). Identify any real-time portion as a scheduled test.
+1. Inspect the baseline and record gaps. Propose about ten binary checks grouped by outcome, following [rulebooks.md](../../rulebooks/rulebooks.md). Include recommended choices where a decision matters.
+2. Specify the test, measurable threshold and scorer for each check. Prefer an executable [independent verifier](../../rulebooks/deep-work.md), then an agent, then the user. Keep tests under a few minutes with a [fake clock](../../rulebooks/testing.md). Identify any real-time portion as a scheduled test.
 3. Get approval for the checks. Keep one authoritative list in the user's chosen location and format, otherwise in a file. Only the user can change it. Version every change and store results separately.
 4. After the user approves the checks, split large goals into independently usable phases. Name each by its capability and assign each check to exactly one phase. Get phase approval before building.
 
@@ -27,7 +27,7 @@ Have a subagent interpret each line using only the issue. Show the user rewrites
 1. Inventory prerequisites, readiness, owners, production differences and alternate tests for unsupported checks. Ask once for user-only inputs, including the builder model if unspecified. Start independent work while resources arrive.
 2. Run builders, research, verification and replays as subagents reporting summaries to one planner session. Use separate sessions only for separate PRs or independent user decisions.
 3. Assign each builder one exclusive folder. Give each a self-contained brief with goal, folder, exclusions and assigned checks with exact thresholds and tests. Link the issue as the sole design source.
-4. Keep verifier scenarios and expected answers hidden from the product builder. Validate the verifier independently against a stand-in. Each PR [tracks](../../rules/prs.md#tracking) its design IDs. No builder merges without the user.
+4. Keep verifier scenarios and expected answers hidden from the product builder. Validate the verifier independently against a stand-in. Each PR [tracks](../../rulebooks/prs.md#tracking) its design IDs. No builder merges without the user.
 
 ## Evaluation
 

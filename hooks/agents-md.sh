@@ -3,9 +3,10 @@
 # AGENTS.md files when a CLAUDE.md or CLAUDE.local.md takes their place, and one
 # at the repo root hides every nested AGENTS.md too.
 #
-# Usage: agents-md.sh check [dir]   list violations in the repo at dir; exit 1 if any
-#        agents-md.sh session       SessionStart hook: tell the agent about violations
-#        agents-md.sh pre-tool      PreToolUse hook: block writing a CLAUDE.md
+# Usage: agents-md.sh check [dir]     list violations in the repo at dir; exit 1 if any
+#        agents-md.sh session [dir]   SessionStart hook: tell the agent about violations
+#        agents-md.sh pre-tool        Claude Code PreToolUse hook: block writing a CLAUDE.md
+#        agents-md.sh agy-pre-tool    Antigravity PreToolUse hook: block writing a CLAUDE.md
 #
 # One CLAUDE.md is allowed: the user-level ~/.claude/CLAUDE.md, which has no
 # AGENTS.md alternative, and its copy in a dotfiles repo (a .claude/CLAUDE.md
@@ -47,7 +48,7 @@ case "${1:-}" in
     exit 1
     ;;
   session)
-    found="$(violations .)"
+    found="$(violations "${2:-.}")"
     [ -z "$found" ] && exit 0
     echo "## Agent instruction files"
     echo
@@ -66,8 +67,32 @@ case "${1:-}" in
     echo "Write agent instructions to AGENTS.md, not $(basename "$path"). A CLAUDE.md or CLAUDE.local.md can hide every AGENTS.md in the repo. If this file exists, move it to AGENTS.md first (git mv), or move a personal CLAUDE.local.md into agent memory." >&2
     exit 2
     ;;
+  agy-pre-tool)
+    path="$(python3 -c '
+import json, sys
+try:
+    data = json.load(sys.stdin)
+except Exception:
+    data = {}
+args = (data.get("toolCall") or {}).get("args") or {}
+print(args.get("Path") or "")
+')"
+    case "$path" in
+      CLAUDE.md|*/CLAUDE.md|CLAUDE.local.md|*/CLAUDE.local.md) ;;
+      *) echo '{}'; exit 0 ;;
+    esac
+    if allowed "$path"; then
+      echo '{}'
+      exit 0
+    fi
+    reason="Write agent instructions to AGENTS.md, not $(basename "$path"). A CLAUDE.md or CLAUDE.local.md can hide every AGENTS.md in the repo. If this file exists, move it to AGENTS.md first (git mv), or move a personal CLAUDE.local.md into agent memory."
+    printf '%s' "$reason" | python3 -c '
+import json, sys
+print(json.dumps({"decision": "deny", "reason": sys.stdin.read()}))
+'
+    ;;
   *)
-    echo "usage: agents-md.sh check [dir] | session | pre-tool" >&2
+    echo "usage: agents-md.sh check [dir] | session [dir] | pre-tool | agy-pre-tool" >&2
     exit 64
     ;;
 esac

@@ -1,0 +1,8 @@
+{
+  "name": "zstack",
+  "description": "zhangfan's development flow: rulebooks for prose, PRs, comments, skills, and AGENTS.md files, plus skills for PR review and research.",
+  "author": {
+    "name": "zhangfand"
+  },
+  "repository": "https://github.com/zhangfand/zstack"
+}

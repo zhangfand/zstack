@@ -7,7 +7,7 @@ description: Settle every review comment on a PR without letting it grow past it
 
 Settle every finding within the PR's original scope.
 
-- **Defect introduced by this PR.** Fix it here. Follow [testing.md](../../rules/testing.md) for code fixes. Correct inaccurate prose directly, including the PR description.
+- **Defect introduced by this PR.** Fix it here. Follow [testing.md](../../rulebooks/testing.md) for code fixes. Correct inaccurate prose directly, including the PR description.
 - **Existing defect that makes this PR incorrect or unsafe.** Open a separate PR off the base branch, using a new session when available. Add a **Blocked by** line linking it in this PR's description.
 - **Other real defect.** File a bug issue unless one exists.
 - **Other feedback.** Decline it with a reason.
