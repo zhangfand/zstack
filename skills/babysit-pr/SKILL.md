@@ -7,6 +7,10 @@ disable-model-invocation: true
 
 # Babysit a PR
 
-Watch $ARGUMENTS — the PR for the current branch when the argument is empty — and keep it ready to merge: run [respond-to-review](../respond-to-review/SKILL.md) on every new round of review feedback, fix CI failures the diff caused, and resolve merge conflicts with the base branch. Merging the PR itself stays with the user.
+Watch $ARGUMENTS or, by default, the current branch's PR. Run [respond-to-review](../respond-to-review/SKILL.md) on each new review round, fix CI failures caused by the diff, and resolve conflicts with the base branch. Leave merging to the user.
 
-The environment decides the mechanism: a watcher that wakes the session when a review or check lands, or a poll every five minutes. Each tick, handle whatever is new, then end the turn with the next tick scheduled. Once the PR is approved or a round raises no new points, CI is green, and the branch merges cleanly, schedule nothing and report the outcome. When the PR is blocked by another PR, schedule nothing, report which PR blocks it, and tell the user to run `/babysit-pr` again once that PR merges. When something needs the user's decision, stop and ask.
+Keep the watcher active or schedule the next check before ending each turn. Stop watching in these cases.
+
+- **Ready.** CI is green, the branch merges cleanly, and the PR has approval or a review round raised no new findings. Report the outcome.
+- **Blocked by another PR.** Name it and tell the user to rerun `/babysit-pr` after it merges.
+- **Needs a user decision.** Stop and ask.
