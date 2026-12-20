@@ -24,4 +24,6 @@ The analysis is evidence for those decisions, not the deliverable. Cutting essen
 
 ## Report back
 
-The first sentence says how many decisions are waiting for the user and which one is first. Then the single most valuable cut found and its cost. Give the price list, goals and method only when asked.
+The report in the conversation stands on its own: the user should not need to open a file to know what was found and what happens next. Files hold the details for when the user wants them, and the message links them. Write the message in product terms, with no code names or internal IDs. One topic per message.
+
+Lead with the single most valuable cut found and what it costs. Then say how many decisions are waiting and ask the first one, opening with the situation it affects. Link the price list.

@@ -25,4 +25,6 @@ Only take smells whose fix removes code or makes a bad state impossible to write
 
 ## Report back
 
-The first sentence says which PR you will start with and how many questions are waiting. Then each question, one at a time. Give the full list of smells and their locations only when asked.
+The report in the conversation stands on its own: the user should not need to open a file to know what was found and what happens next. Files hold the details for when the user wants them, and the message links them. Write the message in product terms, with no code names or internal IDs. One topic per message.
+
+Lead with the worst problem a user can see, such as two screens that disagree. Then the change you will start with and whether users will notice it. Then ask the waiting questions one at a time, each opening with the situation it affects. Link the full list of smells and their evidence.
