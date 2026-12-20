@@ -46,4 +46,12 @@ Every skill reports decisions and changes, not analysis. The first sentence says
 - Long steps should report progress in units, such as requirements done.
 - `cut-requirements` prices requirements from a search-based trace, which can misattribute code: one price came out more than four times too high. Price from a function-level trace instead.
 - From the second rerun, in `caching.md`: whether a re-trace reruns coverage; judging "code changed" per function, not per file; how to split a dropped requirement's trace; caching the area's file list; deepening a shallow clone before counting change frequency.
+- From the first solo run of `remove-code-smells` (web, iOS and Android chat, 2026-12-20):
+  - "Never adds a layer" and "one decision in several places" pull against each other: merging two copies of a 70-line send flow means a new shared hook or module. Say that moving existing code into one owner is a subtraction, and that only new behavior or a new concept counts as adding.
+  - Step 1 asks for screenshots, but says nothing for when the product cannot run in the session. Say to mark each difference as read from code, and how much that lowers the evidence bar.
+  - "Report back" says ask the questions one at a time, but also that the first sentence counts them. Say whether the first PR may be one that needs no answer, and where the full queue goes (a file in the user's notes repo was used).
+  - Cross-platform: when the fix is "one owner on the server", it is usually new server structure, not a deletion, so it breaks the subtraction rule. Say whether such findings go to the queue or straight to `analyze-accidental-complexity`.
+  - Cross-platform: the server can hold a fourth copy of a client rule (unread count). Say to check the server as a copy, not only as the fix.
+  - Ranking needs change frequency per copy and how often copies change together. Say how to get it, including deepening a shallow clone.
+  - No guidance on finding copies across languages (TypeScript, Swift, Kotlin): name the search, such as shared event names, field names and doc comments that cite the other platform.
 - Find the process itself by search: score a process by how well it improves a codebase's design across held-out cases, instead of tuning these skills by hand.
