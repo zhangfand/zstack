@@ -12,7 +12,7 @@ const id = crypto.randomUUID();
 test("MCP requires authentication and constrains the batch", async () => {
   const calls = [];
   const jobs = { submit(...args) { calls.push(args); return { state:"queued" }; } };
-  const call = (prompts, token = env.MCP_TOKEN) => serve(new Request("https://example.org/mcp", {
+  const call = (prompts, token = env.MCP_TOKEN) => serve(new Request("https://mcp.ouou.studio/codex/mcp", {
     method: "POST", headers: { Authorization: "Bearer " + token,
       Accept: "application/json, text/event-stream", "Content-Type":"application/json" },
     body: JSON.stringify({ jsonrpc:"2.0", id:1, method:"tools/call",
