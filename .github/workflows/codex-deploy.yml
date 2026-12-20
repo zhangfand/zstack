@@ -44,3 +44,14 @@ jobs:
           trap 'unlink "$keys"' EXIT
           jq -n '{MCP_TOKEN: env.MCP_TOKEN}' > "$keys"
           npx --no-install wrangler deploy --secrets-file "$keys"
+      - name: Check shared MCP endpoint
+        shell: bash
+        run: |
+          set -eu
+          status=$(curl --silent --show-error --max-time 20 --output /dev/null --write-out '%{http_code}' \
+            --request POST https://mcp.ouou.studio/codex/mcp)
+          echo "Unauthenticated MCP request returned HTTP $status"
+          case "$status" in
+            302|303|307|401|403|503) ;;
+            *) exit 1 ;;
+          esac

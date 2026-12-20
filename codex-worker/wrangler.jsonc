@@ -1,6 +1,8 @@
 {
   "name": "zstack-codex",
   "main": "worker.js",
+  "workers_dev": true,
+  "routes": [{"pattern":"mcp.ouou.studio/codex/mcp*","zone_name":"ouou.studio"}],
   "compatibility_date": "2026-09-02",
   "compatibility_flags": ["nodejs_compat"],
   "durable_objects": {"bindings": [{"name":"JOBS","class_name":"Jobs"}]},

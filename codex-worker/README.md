@@ -48,11 +48,11 @@ The CLI reads a snapshot on each run. If it expires, repeat step 3. The service 
 
 In a trusted Claude Code environment, allow outbound HTTPS to the deployed hostname.
 Provide `ZSTACK_MCP_TOKEN` through the environment's secret settings.
-Merge this entry into the client's [.mcp.json](https://code.claude.com/docs/en/mcp) and replace the hostname.
+Merge this entry into the client's [.mcp.json](https://code.claude.com/docs/en/mcp) using the shared MCP hostname. Complete Cloudflare Access sign-in if prompted.
 
 ```json
 {"mcpServers":{"codex":{
-  "type":"http","url":"https://YOUR-WORKER.workers.dev/mcp",
+  "type":"http","url":"https://mcp.ouou.studio/codex/mcp",
   "headers":{"Authorization":"Bearer ${ZSTACK_MCP_TOKEN}"}
 }}}
 ```

@@ -5,7 +5,10 @@ import { WebStandardStreamableHTTPServerTransport } from "@modelcontextprotocol/
 import { z } from "zod";
 
 export async function serve(request, env) {
-  if (new URL(request.url).pathname !== "/mcp") return new Response(null, { status: 404 });
+  const { pathname } = new URL(request.url);
+  if (pathname !== "/mcp" && pathname !== "/codex/mcp") {
+    return new Response(null, { status: 404 });
+  }
   if (!env.CODEX_ENV_ID || !env.CODEX_AUTH_JSON || !(env.MCP_TOKEN?.length >= 32))
     return new Response(null, { status: 503 });
   const expected = Buffer.from("Bearer " + env.MCP_TOKEN);
