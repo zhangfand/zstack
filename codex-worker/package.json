@@ -1,0 +1,6 @@
+{
+  "name":"zstack-codex-worker","private":true,"type":"module",
+  "scripts":{"test":"node --test test.js","deploy":"wrangler deploy"},
+  "dependencies":{"@modelcontextprotocol/sdk":"1.32.3","zod":"4.3.6"},
+  "devDependencies":{"wrangler":"4.176.0"}
+}

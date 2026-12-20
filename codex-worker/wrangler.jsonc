@@ -1,0 +1,12 @@
+{
+  "name": "zstack-codex",
+  "main": "worker.js",
+  "compatibility_date": "2026-09-02",
+  "compatibility_flags": ["nodejs_compat"],
+  "durable_objects": {"bindings": [{"name":"JOBS","class_name":"Jobs"}]},
+  "exports": {"Jobs":{"type":"durable-object","storage":"sqlite"}},
+  "containers": [{
+    "class_name":"Jobs", "scheduling_policy":"durable_object",
+    "images":{"cli":{"dockerfile":"./Dockerfile"}}
+  }]
+}
