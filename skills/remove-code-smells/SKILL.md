@@ -11,7 +11,7 @@ Only take smells whose fix removes code or makes a bad state impossible to write
 
 ## What counts
 
-- **One decision in several places** (duplicated code, shotgun surgery): the same rule, mapping or branch written more than once. In a UI, the same action implemented once per entry point.
+- **One decision in several places** (duplicated code, shotgun surgery): the same rule, mapping or branch written more than once. In a UI, the same action implemented once per entry point. Across client platforms (web, desktop, mobile), the same product rule implemented in each client; its fix is usually one owner on the server or in a shared package. Layout and native controls that differ by platform for good reason are not smells.
 - **Bad states that can be written** (primitive obsession): flags or loose fields that allow combinations the code then has to guard against.
 - **Unused flexibility** (speculative generality): options, parameters, maps or loops over things that only ever have one value.
 - **Dead code**: no caller, or a flag never set. Search every consumer before calling something dead, including clients in other packages and apps.
