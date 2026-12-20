@@ -31,6 +31,7 @@ zstack has three layers. The router dispatches, skills document workflows, and r
   - `rules`: load the matching rulebook before writing. It is the router's entry point for a session that missed the bootstrap text.
   - `respond-to-review`, `babysit-pr`: drive a PR through review and CI.
   - `ddd`: build a shared domain language with a person as the domain expert.
+  - [`delegate-to-codex`](skills/delegate-to-codex/SKILL.md) dispatches parallel Codex Cloud tasks through the [Cloudflare MCP server](codex-worker/README.md).
   - `eval-driven-skill`: turn a recurring task into a skill, built on prior art and tested on the real tool.
   - `pursue-goal`: turn an ambiguous goal into acceptance checks agreed with the person, then build and evaluate until every acceptance check passes.
   - `write-product-docs`: describe what a product does as independent concepts plus the requirements between them. The rules for the docs' form are written into the repo.
