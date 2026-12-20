@@ -18,13 +18,18 @@ Only deploy where you trust everyone able to change Worker or image code.
 The single MCP bearer grants task submission, usage of your quota and access to stored answers by ID.
 Keep it out of repositories and untrusted Claude sessions.
 
-## Install from this directory
+## Deploy from GitHub Actions
 
-1. Run `npm ci`, `npm test` and `npx wrangler login`.
-2. Run `npm run deploy`. The service returns 503 until you configure all three secrets.
-3. Set `npx wrangler secret put CODEX_ENV_ID` to the saved environment ID.
-4. Generate a random 32-byte token in a password manager and save its hex value using `npx wrangler secret put MCP_TOKEN`.
-5. In a private terminal, set `ENV_ID` to the same saved environment and use a fresh dedicated Codex home. Complete the device sign-in yourself. Verify the smoke task before uploading the login.
+Changes to this directory on main run [Deploy Codex MCP](../.github/workflows/codex-deploy.yml).
+The main-only environment `codex-deploy` supplies `CLOUDFLARE_API_TOKEN` and `MCP_TOKEN`.
+The workflow publishes the CLI image and sets the MCP key without changing the owner's login.
+The endpoint returns 503 until the two owner secrets are set.
+
+## Configure the owner's login
+
+1. From this directory, run `npm ci` and `npx wrangler login` on a trusted computer with Codex CLI 0.179.0.
+2. Set `ENV_ID` to your saved environment ID. Run `npx wrangler secret put CODEX_ENV_ID` and enter the same ID.
+3. In a private terminal, set `ENV_ID` to the same saved environment and use a fresh dedicated Codex home. Complete the device sign-in yourself. Verify the smoke task before uploading the login.
 
 ```bash
 umask 077
@@ -32,11 +37,12 @@ export CODEX_HOME="$(mktemp -d "$HOME/.codex-cloud.XXXXXXXX")"
 codex -c 'cli_auth_credentials_store="file"' login --device-auth
 codex -c 'cli_auth_credentials_store="file"' exec --cloud --env "$ENV_ID" --skip-git-repo-check "Report the checked-out repository and commit. Make no changes."
 npx wrangler secret put CODEX_AUTH_JSON < "$CODEX_HOME/auth.json"
+printf 'Temporary login directory: %s\n' "$CODEX_HOME"
 unset CODEX_HOME
 ```
 
 Remove the dedicated temporary directory securely after upload. Never paste credentials into a chat.
-The CLI reads a snapshot on each run. If it expires, repeat step 5. The service cannot renew the snapshot automatically.
+The CLI reads a snapshot on each run. If it expires, repeat step 3. The service cannot renew the snapshot automatically.
 
 ## Connect Claude Code
 
