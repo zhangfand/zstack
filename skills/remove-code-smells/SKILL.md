@@ -19,7 +19,7 @@ Only take smells whose fix removes code or makes a bad state impossible to write
 ## Steps
 
 1. **Find.** For each smell, record the places, their lines, and whether the copies behave the same. Run the product where possible and confirm user-visible differences with screenshots.
-2. **Check what the user must decide.** Copies that behave differently need the user to pick the correct behavior, unless the differing case cannot occur, in which case make it impossible to write. Copies that only look alike may serve different requirements: if no requirement says they must match, ask before merging. These questions go to the user, and to [cut-requirements](../cut-requirements/SKILL.md) when they are about whether a behavior should exist at all.
+2. **Check what the user must decide.** Copies that behave differently need the user to pick the correct behavior, unless the differing case cannot occur, in which case make it impossible to write. Copies that only look alike may serve different requirements: if no requirement says they must match, ask before merging. Decide a low-stakes difference yourself, such as a rare corner case, and say why in the PR; ask only where users would notice. Ask the question with the largest user impact first, not the one the first PR needs. These questions go to the user, and to [cut-requirements](../cut-requirements/SKILL.md) when they are about whether a behavior should exist at all.
 3. **Rank.** First by copies removed, then by lines removed times change frequency, divided by risk. Lines alone undervalue merging disagreeing copies, which often removes no net code.
 4. **Queue.** For each PR: what changes, evidence, lines removed, whether users see a change, risk and size.
 
