@@ -60,6 +60,6 @@ Before starting, look for a cached run of the same area. If one exists, follow [
 
 ## Report back
 
-The report in the conversation stands on its own: the user should not need to open a file to know what was found and what happens next. Files hold the details for when the user wants them, and the message links them. Write the message in product terms, with no code names or internal IDs. One topic per message.
+The report in the conversation stands on its own: the user should not need to open a file to know what was found and what happens next. Files hold the details for when the user wants them, and the message links them. Write the message in product terms, with no code names or internal IDs. Describe each problem at the highest level that is still true: the product rule or user experience it breaks, then the design cause, and the code only in the linked file. For example, "the product has no single definition of unread, so phone and web show different counts", not "unread is computed in four places". One topic per message.
 
 Lead with where the code most exceeds what users need and why, in a sentence or two. Then the change you will start with and whether users will notice it. Then ask the waiting questions one at a time, each opening with the situation it affects. Link the report folder for ratios, the trace, isolation checks and which numbers rest on search.
