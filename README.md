@@ -37,6 +37,10 @@ zstack has three layers. The router dispatches, skills document workflows, and r
   - `write-product-docs`: describe what a product does as independent concepts plus the requirements between them. The rules for the docs' form are written into the repo.
   - `write-component-docs`: decide which components a product is built from, describe each one alone by its contract and its required interface, and write down what holds between them.
   - `check-contracts`: find where code breaks a component's contract, mark each place, and get the person's verdict on each.
+  - For existing code, three skills run backward through the same layers, cut first, simplify second. [Why and how they relate](skills/README-existing-code.md).
+    - `cut-requirements`: dig the requirements out of the code, price each one, and get the person's keep, drop or narrow decision. Kept requirements become product docs.
+    - `analyze-accidental-complexity`: measure how far the code exceeds what its confirmed requirements need, against a reference model written without seeing the code. Its design hypotheses feed `write-component-docs`.
+    - `remove-code-smells`: find smells whose fix makes the code smaller, as a queue of small refactoring PRs. With component docs, `check-contracts` replaces it.
   - `setup`: install or repair zstack for Claude Code and Codex on this machine.
 - [`rulebooks/`](rulebooks/README.md): rulebooks, one per kind of content.
   - [`deep-work.md`](rulebooks/deep-work.md): how to do a substantial task: find the cause, learn current practice, prove the result.
