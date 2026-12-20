@@ -44,4 +44,6 @@ Every skill reports decisions and changes, not analysis. The first sentence says
   - Say how to read real code that no requirement traces to.
   - When the clean room finds contradictions in the requirements, send them back for clarification.
 - Long steps should report progress in units, such as requirements done.
+- `cut-requirements` prices requirements from a search-based trace, which can misattribute code: one price came out more than four times too high. Price from a function-level trace instead.
+- From the second rerun, in `caching.md`: whether a re-trace reruns coverage; judging "code changed" per function, not per file; how to split a dropped requirement's trace; caching the area's file list; deepening a shallow clone before counting change frequency.
 - Find the process itself by search: score a process by how well it improves a codebase's design across held-out cases, instead of tuning these skills by hand.
