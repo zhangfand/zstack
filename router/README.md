@@ -14,7 +14,7 @@ Three pieces route:
 | Writing any prose: docs, reports and replies to the user, PR text, issues | [writing.md](../rulebooks/writing.md) |
 | Writing text a user reads in an app's UI: labels, buttons, descriptions, empty states, errors | [ui-copy.md](../rulebooks/ui-copy.md) |
 | Making a page for the user to read: a report, an explainer, a diagram, a comparison | [pages.md](../rulebooks/pages.md) |
-| Opening or editing a PR | [prs.md](../rulebooks/prs.md) |
+| Opening or editing a PR, or telling the user what a PR changed | [prs.md](../rulebooks/prs.md) |
 | Writing or editing a code comment | [comments.md](../rulebooks/comments.md) |
 | Designing an interface: a function, class, module, or service API | [abstraction.md](../rulebooks/abstraction.md) |
 | Writing or changing a doc under `docs/` that says what a project's users need, what the product is, or how it is built | [project-docs.md](../rulebooks/project-docs.md) |

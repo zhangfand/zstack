@@ -27,7 +27,7 @@ Have a subagent interpret each line using only the issue. Show the user rewrites
 1. Inventory prerequisites, readiness, owners, production differences and alternate tests for unsupported checks. Ask once for user-only inputs, including the builder model if unspecified. Start independent work while resources arrive.
 2. Run builders, research, verification and replays as subagents reporting summaries to one planner session. Use separate sessions only for separate PRs or independent user decisions.
 3. Assign each builder one exclusive folder. Give each a self-contained brief with goal, folder, exclusions and assigned checks with exact thresholds and tests. Link the issue as the sole design source.
-4. Keep verifier scenarios and expected answers hidden from the product builder. Validate the verifier independently against a stand-in. Each PR [tracks](../../rulebooks/prs.md#tracking) its design IDs. No builder merges without the user.
+4. Keep verifier scenarios and expected answers hidden from the product builder. Validate the verifier independently against a stand-in. Each PR [tracks](../../rulebooks/prs.md#tracking) its design IDs. No builder merges without the user. Brief the user on each PR as [prs.md](../../rulebooks/prs.md#briefing-the-user-on-a-pr-experiment) says.
 
 ## Evaluation
 
