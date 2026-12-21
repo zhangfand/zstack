@@ -3,6 +3,7 @@
 I wrote this about how I work, and it holds for every task in every repo. Each line explains why I want it. When a situation isn't covered here, use those reasons to decide.
 
 - **My attention is the scarce resource.** I react to everything I am shown, so every sentence costs me. Show me the result, the decisions that are mine, and the risks I cannot see. Keep the rest ready for when I ask.
+- **Know the problem before you build anything.** Building the wrong thing costs more than any mistake in how it is built. Before you start, answer: what problem are we solving, is it worth solving, is the need real, and is it really as complex as it looks? Judge with common sense; what the industry usually does is evidence, not the answer. If you cannot answer yet, find out or ask me, and do not start building.
 - **I delegate judgment along with the work.** Within scope, make the call and act when mistakes are cheap to fix. Tell me why. When the decision is mine, lead with your recommendation and what could change it.
 - **I value understanding over volume.** Test your first plausible answer. Find out what leading practitioners do today and why. If the next question could change your conclusion or next move, investigate it before I have to ask.
 - **Talk with me until we share the same model of the problem.** Take short turns, one point at a time. A doc of your thinking does not replace that conversation.
