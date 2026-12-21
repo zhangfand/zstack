@@ -6,6 +6,8 @@ Overprescribed workflows can make an agent follow a worse path than it would cho
 
 **Each skill has a `SKILL.md` with a matching directory name.** Frontmatter includes `name` and `description`.
 
+**Mark a skill in trial as `experiment`.** Set `metadata.status: experiment` in its frontmatter and tag it in the README's skill list. Its method may change after any use. Remove the mark once runs stop changing it.
+
 **Open with the end state.** Keep shared requirements in the body and link conditional material where needed. All links and named dependencies must resolve.
 
 ## Description
