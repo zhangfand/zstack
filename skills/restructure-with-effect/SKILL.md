@@ -80,9 +80,11 @@ An error that must end the connection, such as a revoked login, needs `while` or
 ## Traps
 
 - **An unexpected throw ends the loop.** A `throw` inside `Effect.gen` is a defect. `Effect.catch` does not see it, though the old `try/catch` did. Wrap code that can throw in `Effect.try` or `Effect.tryPromise`. Around each pass of a background loop, also log and continue with `Effect.catchCause`. An interrupt of the loop still ends it.
-- **A task that stops its own owner is cut off.** When a fiber calls a callback that closes its scope, the fiber ends at its next async step. Report such a failure as the fiber's result, and let whoever started the fiber call the callback. If the call stays inside, make it the last step.
+- **A task that stops its own owner is cut off.** When a fiber calls a callback that closes its scope, the fiber ends at its next async step. Report such a failure as the fiber's result, and let whoever started the fiber call the callback. If the fiber owns something that must keep answering until the owner stops it, such as a message reader, make the call inside and do nothing important after it.
 - **`Effect.succeed(f())` runs `f` once, now.** Use `Effect.sync` or `Effect.suspend`, in test fakes too. Otherwise a retry repeats the first answer.
 - **Work that must finish is not a child.** A save that a stop must not cut short belongs outside the scope, or in `Effect.uninterruptible`. Say which in the table.
+- **A stop can land between two writes.** The old code always finished both. Make the whole step `Effect.uninterruptible`, and only its slow outside call `Effect.interruptible`.
+- **A release that hangs hides the failure.** The scope waits for its releases before the failure leaves it. When a release can wait on a stuck task, report the failure without waiting for it.
 - **Error types follow the callers.** Make a type for each case a caller handles differently. `unknown` in the error channel and one class per failing call both hide that.
 - **A migration adds no behavior.** A new queue, retry, limit or timeout that the old code lacked needs the user's agreement first. Some differences come from Effect itself: its `HttpClient` sends trace headers to every host, and its timers keep a Node process alive where the old code called `unref`.
 - **Promises meet Effect in one place.** `Effect.runPromise` and `runFork` belong where outside code calls in. In the middle of the code they start fibers that no scope owns.
