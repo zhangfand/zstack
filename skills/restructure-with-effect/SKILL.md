@@ -2,12 +2,12 @@
 name: restructure-with-effect
 metadata:
   status: experiment
-description: Redesign TypeScript code around Effect's structures instead of translating it line by line. Use when moving Promise, callback, timer or event-emitter code to Effect, when writing a long-lived connection, worker, poller or cache with Effect, or when reviewing Effect code that still reads like the async code it replaced. Keeps behavior the same and reports the net change in lines.
+description: Redesign TypeScript code around Effect's structures instead of translating it line by line. Use when moving Promise, callback, timer or event-emitter code to Effect, when writing a long-lived connection, worker, poller or cache with Effect, or when reviewing Effect code that still reads like the async code it replaced. The goal is code that is harder to break, not shorter code. Keeps behavior the same.
 ---
 
 # Restructure with Effect
 
-End state: every resource and background task has one owner that ends it, the hand-written coordination that Effect replaces is gone, and callers see the same behavior.
+End state: every resource and background task has one owner that ends it, the hand-written coordination that Effect replaces is gone, and callers see the same behavior. The measure is which failures can no longer happen, not how many lines are left.
 
 A function-by-function translation keeps the old flags, timers and cleanup and adds Effect's syntax on top. Decide what lives and ends together first. Write code second.
 
@@ -22,7 +22,7 @@ Fill in this table for the old code, and show it with the finished work:
 
 Things that end together belong in one Effect. Stopping it is then one interrupt, not a list of cleanups.
 
-Code that makes one request and returns its answer has nothing to restructure, and moving it adds lines. Unless the user wants it on Effect, leave it and call it through `Effect.tryPromise`.
+Code that makes one request and returns its answer has no lifetime to restructure. Give it typed errors, a timeout if it had one, and a request that an interrupt aborts, and stop there.
 
 ## What replaces what
 
@@ -40,7 +40,7 @@ Code that makes one request and returns its answer has nothing to restructure, a
 | A value plus a list of listeners | `SubscriptionRef` |
 | `Date.now()` and fake timers in tests | `Clock` and `TestClock` |
 
-Use a structure only where it removes code or a state that could be wrong. Keep a plain variable that one fiber writes.
+Use a structure where it makes a wrong state or a leak impossible, even when it takes more lines. Keep a plain variable that one fiber writes.
 
 Effect's names change between major versions. Look each one up in the installed package: `AGENTS.md` and `ai-docs/` in `node_modules/effect` when present, otherwise its type declarations.
 
@@ -91,4 +91,4 @@ An error that must end the connection, such as a revoked login, needs `while` or
 
 1. Fill in the last column of the table from the finished code. Explain each nullable variable, flag, timer and `run*` call that remains, or remove it.
 2. Test that a stop at each wait leaves nothing running, that a throw inside a loop does not end it, and that timing matches the old code.
-3. Report production lines added, removed and net. If the net grew, say what the extra lines buy. If the answer is only types, consider a smaller change.
+3. Report the failures the new structure rules out, such as a leaked listener, an overlapping run or a loop that dies silently, and the test that shows each one. Name the failures that remain possible.
