@@ -77,6 +77,21 @@ session.pipe(Effect.retry(backoff), Effect.andThen(Effect.sleep("1 second")), Ef
 
 An error that must end the connection, such as a revoked login, needs `while` or `Schedule.while` to stop the retry.
 
+## Calls to the outside
+
+Wrap each library or remote service once, in one function that every call goes through. That function does four things:
+
+1. It passes the `signal` from `Effect.tryPromise` to the library, so an interrupt ends the request. If the library takes no signal, say in a comment what keeps running.
+2. It sets a time limit. A promise with no limit can hold a queue, a lock or a `stop` forever.
+3. It turns what the library throws into a typed error that keeps the `cause`.
+4. It checks the parts of the answer that the code uses, when a wrong shape would do harm later.
+
+With a retry, put one `Effect.timeout` inside it for each attempt and one outside it for the total. A write that timed out may have succeeded, so retry it only with an idempotency key.
+
+If the old code had no limit, do not add one silently. Report the call and propose the limit.
+
+Make the wrapper a `Context.Service` when tests or callers swap the implementation. Otherwise a function is enough. These rules follow [Effect Solutions](https://github.com/kitlangton/effect-solutions), which was written against a beta of Effect 4, so check its names too.
+
 ## Traps
 
 - **An unexpected throw ends the loop.** A `throw` inside `Effect.gen` is a defect. `Effect.catch` does not see it, though the old `try/catch` did. Wrap code that can throw in `Effect.try` or `Effect.tryPromise`. Around each pass of a background loop, also log and continue with `Effect.catchCause`. An interrupt of the loop still ends it.
