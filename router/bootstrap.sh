@@ -32,7 +32,8 @@ The user wrote these lines about how they work, so "I" is the user. They hold fo
 
 TEXT
 # The lines come from working-with-me.md, so this text never drifts from it.
-sed -n '/^- /,$p' "$root/working-with-me.md"
+# Its sections sit one level deeper here, under "Working with the user".
+sed -n '/^## /,$p' "$root/working-with-me.md" | sed 's/^## /### /'
 cat <<TEXT
 
 ## Cutting work into PRs
