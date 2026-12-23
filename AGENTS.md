@@ -14,7 +14,7 @@ A Claude Code plugin in three layers. Everything here must hold in any repo.
 - Before writing prose here, read [`rulebooks/writing.md`](rulebooks/writing.md).
 - When adding a rulebook, add its row to the table in [`router/README.md`](router/README.md), and its kind of content to the description of [`skills/rules/SKILL.md`](skills/rules/SKILL.md).
 - When a skill states a judgment that holds outside that skill, move it to a rulebook and link it.
-- When adding a line to `working-with-me.md`, check that it holds for every task. A judgment about one kind of content goes in that content's rulebook.
+- When adding a line to `working-with-me.md`, check that it holds for every task, and put it in the layer it belongs to: inner, thinking or outward. A judgment about one kind of content goes in that content's rulebook.
 
 ## Traps
 
