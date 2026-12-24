@@ -33,7 +33,8 @@ zstack has three layers. The router dispatches, skills document workflows, and r
   - `ddd`: build a shared domain language with a person as the domain expert.
   - `choose-names` (experiment): choose or check a name by deciding the concept first, then saying the name in full sentences about real events.
   - [`delegate-to-codex`](skills/delegate-to-codex/SKILL.md) dispatches parallel Codex Cloud tasks through the [Cloudflare MCP server](codex-worker/README.md).
-  - `design-change` (experiment): find the smallest interface that does the job of a code change, have a fresh agent review it, and agree on it with the person before building.
+  - `design-change` (experiment): find the smallest interface that does the job of a code change, have it judged with `review-design`, and agree on it with the person before building.
+  - `review-design` (experiment): judge a design that someone else wrote. Its criteria stay out of `design-change`, so that a designer does not design for the test.
   - `eval-driven-skill`: turn a recurring task into a skill, built on prior art and tested on the real tool.
   - `pursue-goal`: turn an ambiguous goal into acceptance checks agreed with the person, then build and evaluate until every acceptance check passes.
   - `write-product-docs`: describe what a product does as independent concepts plus the requirements between them. The rules for the docs' form are written into the repo.
