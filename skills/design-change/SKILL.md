@@ -1,19 +1,19 @@
 ---
-name: design-milestone
+name: design-change
 metadata:
   status: experiment
-description: Design one milestone, a change too big for one PR, so that the person decides on one page instead of pulling the design out question by question. Use when the user starts or discusses a milestone, asks how a new layer, interface or large change should be designed, or wants a full plan before building starts. Answers six questions itself, has a fresh agent ask them again, then writes the brief for the builders. Changes no product code. Runs one subagent per round.
+description: Design a code change that is not trivial, so that the person agrees on one short summary instead of pulling the design out question by question. Use before building anything that adds or changes an interface, a layer or a concept, or that needs more than one PR, also when the user only says what they want to do next. Skip it for a fix whose shape is already clear. Answers six questions itself, has a fresh agent ask them again, then prepares the work for the builders. Changes no product code. Runs one subagent per round.
 ---
 
-# Design a milestone
+# Design a change
 
-The person reads one page and decides. Every question they would have asked has already been asked, and the design changed wherever the answer was weak.
+The person reads one summary, agrees, and building can start. Every question they would have asked has already been asked, and the design changed wherever the answer was weak.
 
 To document a whole product's components, use [write-component-docs](../write-component-docs/SKILL.md). To agree on what counts as reached for an open goal, use [pursue-goal](../pursue-goal/SKILL.md).
 
 ## 1. Set the boundary
 
-Say in one sentence which problem the milestone solves, and list what it leaves alone. Whoever uses the result is outside unless the person said otherwise. Ask only when two readings would build different things. Otherwise state your reading and go on.
+Say in one sentence which problem the change solves, and list what it leaves alone. Whoever uses the result is outside unless the person said otherwise. Ask only when two readings would build different things. Otherwise state your reading and go on.
 
 Read the repo's product principles and the decisions already made. Existing code shows what must keep working. It does not show what the design should be.
 
@@ -45,18 +45,38 @@ The session that talks with the person starts a fresh agent, because a designer 
 
 Settle each one by a redesign or by a one-sentence answer. If the answer needs a paragraph of defense, redesign. After a change to an interface, use a new agent. Stop when a round changes no interface, or after three rounds, and say which.
 
-## 4. Show one page
+## 4. Show one summary
 
-Give the idea in one sentence, about three points of one line each, the diagram of one job, and the choices that are the person's. The points cover what users will notice and how the person can check it. Everything else stays in the design file, unless it changes a choice. Say what has only been tried on stand-ins.
+Send it as a message, not as a link to a file:
+
+1. **The problem**, in one sentence. The person checks here that you both mean the same thing.
+2. **The result**, summarized: what will exist, what each layer does, and what users will notice. Describe the design and leave out how you reached it.
+3. **One real job** as a sequence diagram.
+4. **What the person must decide**, only if something passes the test below.
+
+Everything else stays in the design file.
+
+### What the person must decide
+
+Ask only when both are true:
+
+- **Facts do not settle it.** Two sensible people who know everything you know would still choose differently, because it depends on taste, priority or accepted risk. If code, docs, a principle or a trial can settle it, settle it.
+- **A wrong choice is costly to undo**, such as lost data, a promise to users, or an interface that others build on.
+
+Decide everything else yourself. If users would notice your choice, state it in the result as a fact, so that the person can object. If not, keep it in the design file.
+
+Ask with your recommendation and what each choice changes for users. If more than two questions pass, look for the one choice behind them.
+
+### When the person replies
 
 When the person asks a question, answer it. A question is not a request for a change. Change the design only for a reason you can name. When they find a real fault, look for its cause and for the same fault elsewhere before you reply.
 
-## 5. Hand it to the builders
+## 5. Make it ready to build
 
-After the person agrees, write a brief that a new session can work from:
+This ends when building can start. After the person agrees, write a brief that a new session can work from, and open the tracking issue if the change needs more than one PR:
 
 - The agreed design is fixed. A builder who finds that it cannot work brings the one case that shows it.
 - Someone who builds none of it writes the checks first, and shows that they fail on today's code.
-- Work items follow the dependencies between layers, so an item waits only for what it needs. [Track them](../../rulebooks/prs.md#tracking) in one issue.
+- Work items follow the dependencies between layers, so an item waits only for what it needs. Follow [the tracking rules](../../rulebooks/prs.md#tracking).
 - The person sees every difference that users can notice before it merges, also one that looks like an improvement.
 - An agent that wrote none of the code checks the whole at the end. The person gets the steps to try on real accounts.
