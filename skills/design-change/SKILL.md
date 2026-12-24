@@ -15,7 +15,7 @@ To document a whole product's components, use [write-component-docs](../write-co
 
 Write one sentence on the problem, and list what stays as it is. The code that uses the result stays as it is, unless the person said otherwise. Ask only when two readings would build different things.
 
-Read the repo's product principles and past decisions. Today's code shows what must keep working. It does not show what the design should be.
+Read the repo's product principles, and the design decisions recorded in its docs and in the project's memory. Today's code shows what must keep working. It does not show what the design should be.
 
 ## 2. Answer six questions
 
@@ -38,7 +38,7 @@ When parts interact over time, run the interface against stand-ins.
 
 The first interface is rarely the smallest. Check every part, old ones included:
 
-- **It repeats an existing part.** Remove it. Look up what today's names mean in the code, its comments and past decisions.
+- **It repeats an existing part.** Remove it. Look up what today's names mean in the code, its comments and those decisions.
 - **No real job fails without it.** Remove it. A case that nobody has met does not count, even when a past decision rests on it. Tell the person when such a decision falls.
 - **Callers do not see it.** Take it off the list. A new rule inside an existing function is not an interface change.
 - **It serves only some cases.** Make it serve all of them, or remove it. A rollout that leaves some behind is an exception too.
