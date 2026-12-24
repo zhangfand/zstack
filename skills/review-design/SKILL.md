@@ -9,8 +9,8 @@ description: Judge the design of a code change before it is built. Use when aske
 
 Judge the design as the person who asked for it would: is this the smallest one that does the job?
 
-1. **Design it twice, before you open the design.** Read only the request and the code. Write two interfaces into a file of your own that differ at the root, such as in which layer does the work and which one stays as it is. Keep the smaller one.
-2. **Compare.** Now open the design, and walk the same real jobs through both. Where they differ, prefer the one that asks callers to know less. If a real job fails with it, find out why. When a rule of our own makes it fail, change that rule first.
+1. **Design it twice, before you open the design.** Read only the request and the code. Write two interfaces into a file of your own that differ at the root, such as in which layer does the work and which one stays as it is.
+2. **Compare.** Now open the design, and walk the same real jobs through all three. Where they differ, prefer the one that asks callers to know less. If a real job fails with it, find out why. When a rule of our own makes it fail, change that rule first.
 3. **Question every part of the design.**
    - Which real job fails without it? "As today", "someone may need it" and "we decided so earlier" are not jobs.
    - Does something that exists already mean this?
