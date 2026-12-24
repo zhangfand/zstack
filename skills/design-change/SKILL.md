@@ -2,12 +2,12 @@
 name: design-change
 metadata:
   status: experiment
-description: Design a code change that is not trivial, so that the person agrees on one short summary instead of pulling the design out question by question. Use before building anything that adds or changes an interface, a layer or a concept, or that needs more than one PR, also when the user only says what they want to do next. Skip it for a fix whose shape is already clear. Answers six questions itself, has a fresh agent ask them again, then prepares the work for the builders. Changes no product code. Runs one subagent per round.
+description: Design a code change that is not trivial, so that the person agrees on one short summary instead of pulling the design out question by question. Use before building anything that adds or changes an interface, a layer or a concept, or that needs more than one PR, also when the user only says what they want to do next. Skip it for a fix whose shape is already clear. Answers six questions itself, cuts the interface to the smallest one that works, has a fresh agent cut it again, shows it, then prepares the work for the builders. Changes no product code. Runs one subagent per round.
 ---
 
 # Design a change
 
-The person reads one summary, agrees, and building can start. Every question they would have asked has already been asked, and the design changed wherever the answer was weak.
+The person reads one summary, agrees, and building can start. Every question they would have asked has already been asked, and every part of the interface that they would have cut is gone.
 
 To document a whole product's components, use [write-component-docs](../write-component-docs/SKILL.md). To agree on what counts as reached for an open goal, use [pursue-goal](../pursue-goal/SKILL.md).
 
@@ -34,25 +34,35 @@ For a weak answer, ask why once more before you patch it. A part that is hard to
 
 When parts interact over time, run the interface against stand-ins before you trust it.
 
-## 3. Have it questioned
+## 3. Cut the interface down
 
-The session that talks with the person starts a fresh agent, because a designer who asks alone finds the small faults and misses the choice behind them. Give the agent the person's request, the design file and the table above, and none of your reasoning. Ask it for this:
+The first interface that works is rarely the smallest. Cut it before anyone sees it:
 
-- Stand in for the person, and put the six questions to every part.
-- Group the weak answers, and name the one choice that causes each group.
-- For each cause, say which parts would go if that choice were made the other way.
-- Return only what the design answers badly. That may be nothing.
+1. **Compare it with today's interface.** Look up what each existing name already means, in the code, its comments and past decisions. A new part that repeats an existing one goes.
+2. **Give each part the real job that fails without it.** A case that somebody imagined and nobody has met is not a job, also when an earlier decision rests on it. Tell the person when such a decision falls.
+3. **List only what callers see.** A rule that changes inside an existing function is not an interface change.
+4. **Treat every case the same.** A part that serves one of them, or a rollout that leaves some behind, is an exception.
+5. **After each cut, start again from the whole interface**, old parts included, because one part often needed another. Stop when a full pass removes nothing.
 
-Settle each one by a redesign or by a one-sentence answer. If the answer needs a paragraph of defense, redesign. After a change to an interface, use a new agent. Stop when a round changes no interface, or after three rounds, and say which.
+## 4. Have a fresh agent cut it again
 
-## 4. Show one summary
+The session that talks with the person starts a fresh agent, because a designer who asks alone finds the small faults and keeps the parts they invented. Give it the person's request, the design file, today's code, the table in step 2 and the rules in step 3. Leave out your reasoning. Ask it for this:
+
+- A smaller interface that still does the jobs. For each part of yours: stays or goes, and the one reason.
+- The six questions put to what is left, as the person would. Return only what the design answers badly, grouped by the one choice that causes it.
+- What the design misses, and what the person could give up to make it smaller.
+
+Check each claim in the code. Take the smaller interface unless a real job fails with it. Settle each question by a redesign or by a one-sentence answer. If the answer needs a paragraph of defense, redesign. After a change to the interface, use a new agent. Stop when a round changes no interface, or after three rounds, and say which.
+
+## 5. Show one summary
 
 Send it as a message, not as a link to a file:
 
 1. **The problem**, in one sentence. The person checks here that you both mean the same thing.
 2. **The result**, summarized: what will exist, what each layer does, and what users will notice. Describe the design and leave out how you reached it.
-3. **One real job** as a sequence diagram.
-4. **What the person must decide**, only if something passes the test below.
+3. **The interface**, as signatures compared with today's. Beside each new part, write the job that fails without it. Say so if nothing changes. The person judges the quality of the code by this, so a link to a file is not enough. If it is longer than one screen, cut it again, then show the part that callers use.
+4. **One real job** as a sequence diagram.
+5. **What the person must decide**, only if something passes the test below.
 
 Everything else stays in the design file.
 
@@ -69,9 +79,11 @@ Ask with your recommendation and what each choice changes for users. If more tha
 
 ### When the person replies
 
-When the person asks a question, answer it. A question is not a request for a change. Change the design only for a reason you can name. When they find a real fault, look for its cause and for the same fault elsewhere before you reply.
+When the person questions one part of the interface, do step 3 again for all of it before you reply. The part they noticed is seldom the only one.
 
-## 5. Make it ready to build
+When they ask a question, answer it. A question is not a request for a change. Change the design only for a reason you can name. When they find a real fault, look for its cause and for the same fault elsewhere before you reply.
+
+## 6. Make it ready to build
 
 This ends when building can start. After the person agrees, write a brief that a new session can work from, and open the tracking issue if the change needs more than one PR:
 
