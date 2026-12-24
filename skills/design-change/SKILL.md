@@ -13,18 +13,18 @@ Find the smallest interface that does the job, and have the person agree on it b
 
 Start from the job to be done, not from today's code. Aim for deep modules, where a small interface hides a lot.
 
-- **Problem.** Say in one sentence what it is, and what is out of scope.
+- **Problem.** Say in one sentence what it is, what is out of scope, and which part of the code should solve it. Reason from the purpose, not from where the symptom shows.
+- **Design space.** Name the two ends of that part that stay as they are: what it promises its callers, and what it depends on. Take them from the component docs, or else from the code. If the change must alter an end, the part is larger than you thought.
+- **Jobs.** List the real jobs as job stories, before you think about layers.
 - **Layers.** Say in one sentence what each layer promises the one above. No layer needs to know how or when another does its work.
-- **Walkthrough.** Follow real jobs through every layer, including one that fails.
+- **Walkthrough.** Follow each job from one end to the other, through every layer. When several layers must work together, do it in code: simplify the two ends, write each job as a test, and fill the layers with skeleton code. Run the tests on today's code first: they should fail in the way that the problem says.
 - **Cut.** Remove each part that no real job needs, that repeats an existing concept or that serves only some cases. A case that nobody has met is not a real job, even when an earlier decision assumes it. Look up what existing concepts mean before you add one. After each cut, look at the whole again. When a part is hard to justify, go up a layer, because a choice made there often created it.
 - **Concepts.** Explain each one to a newcomer in one sentence. If you cannot, change the concept.
 - **Checks.** Say how a person and a machine will see that it works.
 
 ## 2. Review
 
-You will defend the parts you invented, so somebody else must judge them. Start a fresh agent, and tell it to use the `review-design` skill. Give it the person's own words, the design and the code. Do not read that skill, and do not tell the agent how to judge.
-
-Follow each finding unless a real job fails with it. Repeat with a new agent until nothing goes, for three rounds at most.
+You will defend the parts you invented, so ask a fresh agent. Give it the request, the design, the code and section 1. Ask which choices create the parts that are hard to justify, and for the smaller interface that does the same jobs without them. Take it unless a real job fails. Repeat with a new agent until nothing goes, for three rounds at most.
 
 ## 3. Show
 
