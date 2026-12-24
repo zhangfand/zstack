@@ -22,7 +22,9 @@ Start from the job to be done, not from today's code. Aim for deep modules, wher
 
 ## 2. Review
 
-You will defend the parts you invented, so ask a fresh agent. Give it the request, the design, the code and section 1. Ask which choices create the parts that are hard to justify, and for the smaller interface that does the same jobs without them. Take it unless a real job fails. Repeat with a new agent until nothing goes, for three rounds at most.
+You will defend the parts you invented, so somebody else must judge them. Start a fresh agent, and tell it to use the `review-design` skill. Give it the person's own words, the design and the code. Do not read that skill, and do not tell the agent how to judge.
+
+Follow each finding unless a real job fails with it. Repeat with a new agent until nothing goes, for three rounds at most.
 
 ## 3. Show
 
