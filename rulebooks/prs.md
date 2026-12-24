@@ -38,6 +38,21 @@ A diff can hide intent, risks and evidence. Follow [writing.md](writing.md).
 
 **Show visible changes at phone (390×844) and desktop (1280×900) sizes.** Paste both screenshots into the PR. Never commit them.
 
+## Briefing the user on a PR (experiment)
+
+This section is in trial: its rules may change after any use. It applies when telling the user what a PR changed, in a thread or a chat. The brief lets them understand the change within half a minute. It does not prove the change correct.
+
+**Answer four questions, then stop.**
+
+1. Who notices a difference, and what is it? Open with "Before …, now …" in the terms of what that person sees.
+2. Did the PR reach its purpose? For a PR that simplifies code, give the lines added, removed and net, and say why when the net grew.
+3. Does the user have anything to do or decide?
+4. What could surprise them? Name work left half done and numbers users will see change.
+
+**Add an exhibit only when it says more than a sentence.** Use before/after screenshots for a visible change, a recording for a flow, a table when cases differ, and old and new samples when callers must change. Skip a table of where code moved when copies merged into one.
+
+**Leave out what proves correctness.** Test results and implementation reasoning stay in the PR body.
+
 ## Tracking issue
 
 **Close only when every linked target holds in code.** Keep one checklist. Split off only items needing separate discussion.
