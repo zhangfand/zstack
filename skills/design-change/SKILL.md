@@ -13,9 +13,9 @@ To document a whole product's components, use [write-component-docs](../write-co
 
 ## 1. Set the boundary
 
-Write one sentence on the problem, and list what stays as it is. The code that uses the result stays as it is, unless the person said otherwise. Ask only when two readings would build different things.
+Write one sentence on the problem, and list what is outside it. The code that uses the result is outside, unless the person said otherwise. Ask only when two readings would build different things.
 
-Read the repo's product principles, and the design decisions recorded in its docs and in the project's memory. Today's code shows what must keep working. It does not show what the design should be.
+Read the repo's product principles, and the design decisions recorded in its docs and in the project's memory. Today's code shows how things work now. It decides neither the design nor what must stay. Keep a behavior only when a real job needs it, and tell the person which ones go.
 
 ## 2. Answer six questions
 
@@ -28,7 +28,7 @@ Start from the jobs that people do. Write the answers in a design file. When an 
 | **3. What happens in each layer during real jobs?** Walk a common job, a failing job and the job that fits worst. Name each call, what it carries and what is stored. | A layer passes on or decides something that is not its own. |
 | **4. Where is an exception, and what can go?** | A part serves one provider or one case, even as an accepted exception. |
 | **5. Can each concept be explained to someone new?** Use one sentence and one example. [Choose its name](../choose-names/SKILL.md) the same way. | The concept is only clear beside another one. |
-| **6. How will we check it?** Say what a person tries, what a machine checks and what stays the same for users. | The check passes on today's code, or only its author can judge it. |
+| **6. How will we check it?** Say what a person tries, what a machine checks and what should stay the same for users. | The check passes on today's code, or only its author can judge it. |
 
 When a part is hard to justify, doubt the choice behind it, such as which layer starts the work and which one only answers. Try the opposite choice and see which parts go.
 
